@@ -12,7 +12,7 @@
 - Fast discovery and launch are central: Favorites and basic Search belong to the first milestone.
 - A usable export **and restore** round trip must exist before the owner relies on the app daily.
 - An undated one-off task must be easy to find right after creation.
-- An import integrity failure blocks normal import. Any recovery path is explicit and never silently overwrites valid records.
+- An import integrity failure or an orphan execution reference blocks normal import. Unrelated profiles are never mixed without informed confirmation. Any recovery path is explicit and never silently overwrites valid records.
 - No server and no backend in M1. The client technology is chosen after the M0 spike.
 - History does not change silently when a task definition is edited. A missed task is not a completed task. Tracked, manual and estimated time stay conceptually distinct in future releases (M1 stores no time data). No AI assumptions.
 
@@ -25,7 +25,7 @@
 | AP-3 | Local-date rule: the completion date is the owner's local date at recording, stored and never recomputed; fixed 00:00 day boundary in M1. | as written |
 | AP-4 | History stability: task edits are prospective and never touch executions; deletion is soft; M1 shows no past-day compliance or streaks. | as written |
 | AP-5 | Home layout: Today with Overdue, Today, Quick (Favorites + Recents), a compact **Anytime** section, Upcoming and Done today; separate Complete control; Undo instead of confirmation. Final details follow the M0 results. | as written |
-| AP-6 | Import: an integrity failure blocks import; an explicit, add-only **recovery import** exists for damaged or hand-edited files (§F.4). | as written |
+| AP-6 | Import: an integrity failure or an orphan execution reference blocks normal import; *Restore from export* adopts the file's `profile_id`; a *Merge* across different profiles needs informed confirmation; an explicit, add-only **Advanced Recovery** (recovery import, orphan repair) is the only place where placeholder tasks are created (§F.4). | as written |
 | AP-7 | Gates: real data is relied on only after milestone M1.2 passes its round-trip tests; backend work starts only after a 14-day usefulness gate (§E, M1.5). | as written |
 
 **Defaults that can change at any time without approval:** Anytime shows 5 items; Undo window 8 s; snooze presets (Tomorrow, In 3 days, Next week); task name shown in history is the current name; ordering inside sections is favorites first, then name; horizon default 7 days.
@@ -52,6 +52,8 @@
 | **Recording time (`recorded_at`)** | When the record was created in the app. Immutable. For a backdated completion it is later than `completed_on`. |
 | **Snooze** | `snoozed_until`: hides a task from Today and Upcoming until that date. Never creates an execution and never changes a due date. |
 | **Archive** | Retires a task. It disappears from Today, Quick and Search; history stays; it can be restored. |
+| **Profile** | The local data set, identified by `profile_id`. Exports carry it so imports can tell related data from unrelated data. |
+| **Restore from export** | The import mode that loads an export into an empty store. It is a different thing from restoring an archived task or a deleted execution. |
 | **Live execution** | An execution with no `deleted_at`. Every derivation uses live executions only. |
 | **History** | Live executions (deleted ones stay recoverable until *Erase all data*). |
 | **today (T)** | The current local date from the device clock and time zone. |
@@ -62,7 +64,7 @@
 
 **Execution:** `id` (UUID) · `task_id` · `task_name_snapshot` (informational, for export and recovery) · `completed_on` (date, required) · `completed_at` (UTC instant, optional) · `time_zone` (IANA id of the owner's zone when it happened) · `utc_offset_minutes` (informational) · `recorded_at` · `updated_at` · `deleted_at` · `note` (≤ 1000 chars).
 
-**Settings:** `upcoming_horizon_days` (0–30, default 7). **Local profile:** `profile_id`, `schema_version`, `last_export_at`, `last_export_counts`.
+**Settings:** `upcoming_horizon_days` (0–30, default 7). **Local profile:** `profile_id` (UUID identifying this data set: created at first launch, replaced by *Erase all data*, adopted from the file by *Restore from export*, never changed by Merge), `schema_version`, `last_export_at`, `last_export_counts`.
 
 ### B.3 Relationships
 
@@ -70,7 +72,7 @@ Task 1 — * Execution through `task_id`. Nothing else in M1.
 
 ### B.4 Invariants
 
-1. Every Execution references an existing Task (archived included). Executions are created only by an explicit user action (Complete, Add completion, Restore, Import), never by the schedule, a snooze, a missed day or app start. **A missed task is not a completed task.**
+1. Every Execution references an existing Task (archived included). Executions are created only by an explicit user action (Complete, Add completion, restoring a deleted execution, Import), never by the schedule, a snooze, a missed day or app start. **A missed task is not a completed task.**
 2. Derived state (due date, overdue, progress, done-today) is **never stored**. It is computed from live executions, the task, Settings and T.
 3. `completed_on` is set at recording time and never recomputed. Through the UI it cannot be in the future.
 4. `recorded_at` never changes.
@@ -176,14 +178,14 @@ Five milestones, each usable on the owner's phone and each delivering visible va
 
 ### M1.2 Safety net
 
-**Value:** data can leave the phone and come back. **Reliance gate:** the owner relies on LifeOps for real records only after this milestone's tests pass on the owner's phone, including restoring an export into a freshly erased installation. Before then, only data whose loss is acceptable is entered.
-**Includes:** export, import (restore and merge) with dry run, integrity check, explicit recovery import, startup integrity check and recovery screen, *Erase all data*, last-exported indicator, in-app backup note.
+**Value:** data can leave the phone and come back. **Reliance gate:** the owner relies on LifeOps for real records only after this milestone's tests pass on the owner's phone, including *Restore from export* into a freshly erased installation. Before then, only data whose loss is acceptable is entered.
+**Includes:** export, import (*Restore from export* and Merge) with dry run, integrity and orphan-reference checks and `profile_id` handling, Advanced Recovery (recovery import and orphan repair), startup integrity check and recovery screen, *Erase all data*, last-exported indicator, in-app backup note.
 
-- **EX-1** Export contains all tasks (archived included), all executions (deleted included, flagged), settings, counts and an integrity digest (§F.4). **EX-2** A saved or shared file outside app-private storage is reachable in ≤ 3 taps from Today. **EX-3** `last_export_at` is updated only after the file is confirmed written. **EX-4** After ≥ 20 new executions or 14 days of activity since the last export, Today shows a dismissible note "Not backed up recently" (no notifications).
-- **IM-1** Normal import refuses any file that fails validation or the integrity check, and writes nothing. **IM-2** A dry run reports counts to add, skip and conflict, errors and warnings, with no writes. **IM-3** *Restore* works only into an empty store. **IM-4** *Merge* adds missing records, skips identical ones and keeps the existing record on a conflict; replacing existing records with imported ones needs an explicit choice. **IM-5** Importing the same file twice adds nothing the second time. **IM-6** Apply is atomic.
-- **RC-1** Recovery import is reachable only through Settings → Data → Advanced, never through the normal Import action. **RC-2** It is add-only: records whose id already exists are skipped and never replaced. **RC-3** It names the failed check and shows the counts to add, skip and exclude before an explicit confirmation. **RC-4** Records failing structural validation are excluded and listed with the reason. **RC-5** It is atomic and shows a report afterwards.
-- **RC-6** At startup the app checks that storage opens, the schema version is supported and every execution has a task. On failure it shows a recovery screen with "Try again", "Import from export file" and "Export raw data" (if readable), and **never deletes or overwrites the damaged store**. Orphan executions can be attached to an archived placeholder task named "Recovered: <name snapshot>".
-- **RC-7** *Erase all data* needs a typed confirmation, offers an export first and creates a new profile id.
+- **EX-1** Export contains all tasks (archived included), all executions (deleted included, flagged), settings, `profile_id`, counts and an integrity digest (§F.4). **EX-2** A saved or shared file outside app-private storage is reachable in ≤ 3 taps from Today. **EX-3** `last_export_at` is updated only after the file is confirmed written. **EX-4** After ≥ 20 new executions or 14 days of activity since the last export, Today shows a dismissible note "Not backed up recently" (no notifications).
+- **IM-1** Normal import refuses any file that fails validation, the integrity check or the orphan-reference check (an execution whose task is in neither the file nor the store), and writes nothing. **IM-2** A dry run reports counts to add, skip and conflict, errors and warnings, and the file's profile id, export date and counts, with no writes. **IM-3** *Restore from export* works only into an empty store, and the store then adopts the file's `profile_id`. **IM-4** *Merge* into a store with the **same** `profile_id` needs no extra prompt. *Merge* with a **different** `profile_id` shows a mixed-profile warning (both profile ids in short form, the file's export date, the dry-run counts) and writes only after explicit confirmation; the default action is Cancel and Cancel writes nothing. A merge never changes the store's own `profile_id`. **IM-5** *Merge* adds missing records, skips identical ones and keeps the existing record on a conflict; replacing existing records with imported ones needs an explicit choice. **IM-6** Importing the same file twice adds nothing the second time. **IM-7** Apply is atomic.
+- **RC-1** Advanced Recovery is reachable only through Settings → Data → Advanced, never through the normal Import action. It holds two explicit actions, *Recovery import* and *Repair orphan executions*, and it is the only place where placeholder tasks are created. **RC-2** Recovery import is add-only: records whose id already exists are skipped and never replaced. **RC-3** It names the failed checks and shows the counts to add, skip and exclude before an explicit confirmation; if the file's `profile_id` differs from the store's, or is missing or invalid, it also shows the mixed-profile warning of IM-4. **RC-4** Records failing structural validation are excluded and listed with the reason. **RC-5** An execution whose task is in neither the file nor the store is attached to an archived `as_needed` placeholder task that takes the missing task's id and is named "Recovered: <name snapshot of its most recent execution>", so repeating the recovery adds nothing. Every placeholder is listed in the report. **RC-6** Recovery import is atomic and shows a report afterwards.
+- **RC-7** At startup the app checks that storage opens, the schema version is supported and every execution has a task. On failure it shows a recovery screen with "Try again", "Import from export file", "Export raw data" (if readable) and a link to Advanced Recovery, and **never deletes or overwrites the damaged store**. Orphan executions found in the store are never repaired automatically. **RC-8** *Repair orphan executions* lists them, asks for explicit confirmation, attaches them to placeholder tasks by the rule in RC-5 and changes nothing else.
+- **RC-9** *Erase all data* needs a typed confirmation, offers an export first and creates a new profile id.
 
 ### M1.3 Routines and chores
 
@@ -225,7 +227,7 @@ The on-device store is a working copy. It does not survive uninstall, clearing a
 
 ### F.3 Startup checks and schema evolution
 
-See RC-6 for the startup check. Schema rules: changes are additive first (new optional fields with a defined "absent" meaning); migrations are forward-only and transactional and run after taking a copy of the store; no stored value is ever reinterpreted (a changed meaning needs a new field); every older export format stays importable and a golden export from each released version is kept as a test fixture. Archived tasks and soft-deleted executions are never purged automatically.
+See RC-7 for the startup check. Schema rules: changes are additive first (new optional fields with a defined "absent" meaning); migrations are forward-only and transactional and run after taking a copy of the store; no stored value is ever reinterpreted (a changed meaning needs a new field); every older export format stays importable and a golden export from each released version is kept as a test fixture. Archived tasks and soft-deleted executions are never purged automatically.
 
 ### F.4 Export format and import rules
 
@@ -280,14 +282,30 @@ Instants are RFC 3339 UTC, dates are `YYYY-MM-DD`, identifiers are UUID strings.
 | Check | Result |
 |---|---|
 | Valid JSON, `format` = `lifeops-export`, supported `format_version` (newer files are refused with "created by a newer version") | **Blocks** |
-| Required fields, types, enum values, date and instant formats, schedule fields consistent with the kind, name rules, no duplicate ids | **Blocks** |
+| Required fields, types, enum values, date and instant formats, `profile_id` present and a valid UUID, schedule fields consistent with the kind, name rules, no duplicate ids | **Blocks** |
 | **Integrity: digest missing or not matching, or `counts` not matching the content** | **Blocks** |
-| Execution refers to a task in neither the file nor the store | Warning: attached to an archived placeholder "Recovered: <name snapshot>" |
+| **Orphan reference: an execution refers to a task that is in neither the file nor the store** | **Blocks** (the only way to bring such records in is Advanced Recovery) |
 | `completed_on` inconsistent with `completed_at` and `time_zone`; `completed_on` in the future; unknown extra fields; possible duplicate task names with different ids | Warning: imported unchanged, listed in the report |
 
-A blocking result writes nothing and the report says which check failed. *Restore* needs an empty store. *Merge* matches by `id`: absent records are added, identical ones skipped, and a differing existing record is kept unless the owner explicitly chooses "use imported". Executions are never merged by content; two executions with different ids on the same task and date both stay. Importing the same file twice adds nothing the second time.
+A blocking result writes nothing and the report says which check failed.
 
-**Recovery import (explicit exception).** For a file that fails only the integrity check, or that was edited by hand, Settings → Data → Advanced offers a separate "Recover from a damaged or edited file" action with a plain-language warning. It is never reachable from the normal Import action. It is **add-only**: records whose id already exists are skipped and never replaced. Each record is still validated structurally, and invalid ones are excluded and listed with the reason. A file that is not valid JSON or has the wrong `format` cannot be recovered this way. The action names the failed check and shows the counts to add, skip and exclude before an explicit confirmation, runs atomically and ends with a report.
+**Profile rules.** Each store has one `profile_id` that identifies its data set. It is created at first launch, replaced by *Erase all data*, and carried by every export.
+
+| Action | File's `profile_id` | Behaviour |
+|---|---|---|
+| *Restore from export* (store must be empty) | any valid id | Allowed. The dry run shows the file's profile id, export date and counts. On success the store **adopts the file's `profile_id`**, so later exports continue the same lineage. |
+| *Merge* | same as the store's | Allowed with no extra prompt. |
+| *Merge* | different | Treated as an unrelated data set. A mixed-profile warning shows both profile ids (short form), the file's export date and the dry-run counts. Nothing is written unless the owner explicitly confirms; the default action is Cancel, and Cancel writes nothing. |
+| Any normal import | missing or not a UUID | Blocked as a structural error. |
+
+A merge never changes the store's own `profile_id`, and imported records keep their ids.
+
+**Merge rules.** Records are matched by `id`: absent records are added, identical ones skipped, and a differing existing record is kept unless the owner explicitly chooses "use imported". Executions are never merged by content; two executions with different ids on the same task and date both stay. Importing the same file twice adds nothing the second time.
+
+**Advanced Recovery (explicit exceptions).** Settings → Data → Advanced holds two actions, each with a plain-language warning. Neither is reachable from the normal Import action, and this is the only place where placeholder tasks are created.
+
+1. **Recovery import**, for a file that fails the integrity check or the orphan-reference check, or was edited by hand. It is **add-only**: records whose id already exists are skipped and never replaced. Each record is still validated structurally, and invalid ones are excluded and listed with the reason. A file that is not valid JSON or has the wrong `format` cannot be recovered this way. The `profile_id` rule above applies (a different, missing or invalid id needs the mixed-profile confirmation). An execution whose task is in neither the file nor the store is attached to an archived `as_needed` placeholder task that takes the missing task's id and is named "Recovered: <name snapshot of its most recent execution>", so repeating the recovery adds nothing. The action names the failed checks and shows the counts to add, skip and exclude before an explicit confirmation, runs atomically and ends with a report that lists every placeholder.
+2. **Repair orphan executions** already in the current store, using the same placeholder rule after explicit confirmation. Nothing else is changed.
 
 ## G. Test strategy
 
@@ -295,7 +313,7 @@ A blocking result writes nothing and the report says which check failed. *Restor
 
 1. **Domain unit tests:** pure functions with an injected clock and time zone, table-driven from the scenario matrix. Property checks: `due_on` does not depend on the order of recording; delete then restore returns the same state; recomputing from scratch equals incremental recomputation; same-day duplicates never move `due_on`; Undo of every undoable action restores the full pre-action state.
 2. **Storage tests on the real storage engine:** abort mid-transaction leaves state unchanged; killing the process 30× right after Complete loses nothing; a damaged or newer-schema store opens the recovery screen without being touched; update-over-existing keeps data; migration from fixture stores; disk full shows an error and writes nothing partial.
-3. **Export/import tests:** export, erase, restore, export again: same content except `exported_at`, `app_version` and the digest; idempotent import; merge conflicts both ways; tampered file (one changed character) is **refused** by normal import and accepted only by the recovery import, add-only and never replacing existing records; malformed corpus (truncated JSON, wrong types, duplicate ids, invalid enums, orphan executions, newer `format_version`, invalid dates, mismatching counts); the golden v1 file imports in every later version; 5,000 executions export and import in ≤ 5 s.
+3. **Export/import tests:** export, erase, *Restore from export*, export again: same content except `exported_at`, `app_version` and the digest; idempotent import; merge conflicts both ways; `profile_id` handling (restore adopts it; a same-profile merge needs no prompt; a different-profile merge needs confirmation and writes nothing on Cancel; a missing or invalid id is refused by normal import); tampered file (one changed character) is **refused** by normal import and accepted only by the recovery import, add-only and never replacing existing records; orphan executions are refused by normal import and attached to placeholders only by Advanced Recovery, idempotently; malformed corpus (truncated JSON, wrong types, duplicate ids, invalid enums, newer `format_version`, invalid dates, mismatching counts); the golden v1 file imports in every later version; 5,000 executions export and import in ≤ 5 s.
 4. **UI acceptance on a device:** the headline journeys with tap counts, accessibility settings, and the interruption cases (kill, background, rotation, midnight).
 
 **Date fixtures**
@@ -348,11 +366,15 @@ A blocking result writes nothing and the report says which check failed. *Restor
 | SM-34 | Interval due in 10 days, H = 7 | Open Today | Not in Upcoming; still in Tasks |
 | SM-35 | Favorite and recent tasks exist | Open Today | Quick shows favorites then recents, no task shown twice |
 | SM-36 | Tasks "Café", "Vacuum", alias "sheets" | Search "cafe", "vac", "shee", "" | Each found by name or alias; empty shows Recents; a "Create '…'" row when there is no exact match |
-| SM-37 | Store with data | Export, erase, restore | Same tasks and executions, including archived and deleted |
+| SM-37 | Store with data | Export, erase, *Restore from export* | Same tasks and executions, including archived and deleted; the store adopts the file's profile id |
 | SM-38 | Export file | Change one character, normal import | Refused with the failed check named; nothing written |
 | SM-39 | Same tampered file, store has valid records | Recovery import | Add-only; existing ids skipped, never replaced; report shown |
 | SM-40 | Valid export | Import twice (merge) | Second import adds nothing |
-| SM-41 | Export with an execution whose task is missing | Normal import | Warning; attached to archived "Recovered: …" |
+| SM-41 | Export with an execution whose task is missing | Normal import | Refused naming the orphan check; nothing written |
+| SM-42 | Same file | Recovery import | The execution is attached to an archived placeholder "Recovered: …" that takes the missing task's id; the report lists it; a second run adds nothing |
+| SM-43 | Store with profile A; export from profile B | Merge | Mixed-profile warning with both ids and the counts; Cancel writes nothing; confirming merges and the store keeps profile A |
+| SM-44 | Store with profile A; export from profile A | Merge | No extra prompt |
+| SM-45 | Export with a missing or invalid `profile_id` | Normal import; then recovery import | Refused; the recovery import asks for the mixed-profile confirmation |
 
 ## H. Non-goals for M1
 
