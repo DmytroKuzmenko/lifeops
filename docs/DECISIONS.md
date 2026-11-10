@@ -41,11 +41,14 @@ This principle also applies to workouts, measurements, and other session-based d
 
 Analytics must distinguish at least:
 
-- timer-tracked time;
+- timer-tracked actual time;
 - manually entered actual time;
+- reconstructed/recalled actual time;
 - estimated/default time.
 
-Estimated time must never masquerade as directly observed time.
+Reconstructed time is based on the user's retrospective report when a timer was not running. It is still useful factual history, but it has lower temporal precision than timer-tracked data and must remain identifiable as such.
+
+Estimated/default time must never masquerade as actual observed or reported time. When exact start/end timestamps are unknown, the system should preserve uncertainty rather than invent false precision.
 
 ## D-007 — Recurrence can depend on actual completion
 
@@ -74,3 +77,21 @@ Inventory should not be represented as a single quantity field only. The model m
 ## D-012 — Documentation before implementation
 
 During the current phase, prioritize requirements, domain modeling, use cases, scope, and design decisions before committing to a concrete technical architecture or generating application boilerplate.
+
+## D-013 — Activity-gap reconstruction is optional and low-friction
+
+When no activity is actively being tracked, LifeOps may periodically offer a lightweight check-in to reconstruct the recent untracked gap.
+
+The feature should:
+
+- be configurable and optional;
+- avoid prompting while a timer/session is active;
+- support skip, snooze, quiet hours, and disabling;
+- prefer voice-friendly input on mobile;
+- allow one response to describe several small activities;
+- require user review before inferred activities or durations become history;
+- avoid turning time tracking into constant surveillance or a productivity score.
+
+The first useful implementation should not require AI. A simple voice/text check-in can create reconstructed time records. More advanced parsing can later split one dictated response into several proposed executions and suggest links to existing activity definitions.
+
+If AI is introduced for this workflow, it is an interaction aid for parsing and suggestions. The user's confirmed data remains the source of truth.
