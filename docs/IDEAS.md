@@ -29,6 +29,35 @@ Open questions:
 - Show running timer prominently on mobile.
 - Detect overlapping intervals and help resolve them.
 
+### Activity-gap reconstruction / periodic check-ins
+
+When no activity with an active timer is running for a configurable period, LifeOps may periodically prompt the user to reconstruct the recent gap instead of letting untracked time disappear.
+
+Example: after 20–30 minutes without an active session, ask what the user was doing during the recent interval. The primary interaction should be very low-friction and voice-friendly, so the user can quickly dictate something such as `made coffee, answered two messages, and cleaned the kitchen` rather than manually creating several records immediately.
+
+Potential behavior:
+
+- configurable prompt interval or inactivity threshold, for example 10–30 minutes;
+- voice input as the preferred quick-capture path, with text input as a fallback;
+- allow one response to describe one activity or several small activities;
+- map reconstructed activities to existing task/activity definitions where practical, or allow lightweight ad-hoc entries when forcing a catalog match would add friction;
+- let the user review/correct inferred activities and durations before saving;
+- store reconstructed time as manually reported/reconstructed actual time, never as timer-tracked time;
+- preserve uncertainty when exact start/end times are not known rather than inventing false precision;
+- support skip/snooze, quiet hours, and disabling the feature to avoid notification fatigue;
+- avoid prompting while another activity is actively being tracked.
+
+The purpose is memory assistance and better time coverage, not constant surveillance or a productivity score. The feature should remain optional and should not make LifeOps itself feel like work.
+
+Open questions:
+
+- What inactivity threshold provides useful recall without becoming annoying?
+- Should prompts reconstruct a fixed look-back window or the entire gap since the last known activity?
+- How should a dictated response containing several activities be split and timed?
+- When should an activity be linked to an existing definition versus stored as an ad-hoc reconstructed entry?
+- How should uncertain or overlapping reconstructed intervals affect daily time-coverage analytics?
+- Is speech-to-text handled by the client/platform first, with more advanced parsing added only if real usage justifies it?
+
 ## Daily time coverage
 
 - Percentage of the day accounted for by known activities.
