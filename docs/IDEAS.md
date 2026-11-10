@@ -58,6 +58,20 @@ Open questions:
 - How should uncertain or overlapping reconstructed intervals affect daily time-coverage analytics?
 - Is speech-to-text handled by the client/platform first, with more advanced parsing added only if real usage justifies it?
 
+Possible implementation path:
+
+1. First version: after an untracked gap, ask a simple question such as `The last tracked activity ended 27 minutes ago. What were you doing after that?`; capture voice or text and save one reconstructed entry after confirmation.
+2. Next version: let the user dictate rough timing such as `about 10 minutes cooking, then around 15 minutes answering messages`; split this into several proposed executions and let the user review them before saving.
+3. Later, if real usage justifies it, use AI/NLP to identify activities, infer rough durations, and suggest links to existing task/activity definitions. AI remains an interaction aid, not the source of truth.
+
+Time analytics should expose data quality rather than flattening all durations into one number. A daily summary could separately show, for example:
+
+- `4h 20m` timer-tracked actual time;
+- `2h 10m` manually entered or reconstructed actual time;
+- `35m` estimated/default time.
+
+This breakdown should support the daily time-coverage metric and make it clear how much of the day is directly observed versus reconstructed or estimated.
+
 ## Daily time coverage
 
 - Percentage of the day accounted for by known activities.
