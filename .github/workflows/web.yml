@@ -93,6 +93,8 @@ jobs:
         with:
           apiToken: ${{ env.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ env.CLOUDFLARE_ACCOUNT_ID }}
+          # Creates the Pages project on the first run; later runs report "already exists" and continue.
+          preCommands: wrangler pages project create lifeops --production-branch=main || true
           command: pages deploy dist --project-name=lifeops --branch=${{ github.ref_name }} --commit-dirty=true
       - name: Summary
         if: steps.deploy.outcome == 'success'
