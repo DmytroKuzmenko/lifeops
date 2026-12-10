@@ -109,5 +109,5 @@ Each step ends in a working, deployed state.
 6. **Home and search (F2, F3).**
 7. **History and manual entry (F6, F7).**
 8. **Settings, first run, demo data (F8, F9).**
-9. **PWA polish and non-functional checks (F10).**. Install, offline, update flow, performance pass on the phone. Known item: Ionic 9's single entry point plus esbuild's reachability-based chunking pulls components used only by lazy pages into the initial bundle (~1.1 MB raw / ~230 KB gzip after step 4). Measure real cold start first; fix only if it misses the 1.5 s target. Also: toasts and the floating add button share the bottom-right corner.
+9. **PWA polish and non-functional checks (F10).** Install, offline, update flow, performance pass on the phone. Known item: Ionic 9's single entry point plus esbuild's reachability-based chunking pulls components used only by lazy pages into the initial bundle (~1.1 MB raw / ~230 KB gzip after step 4). Measure real cold start first; fix only if it misses the 1.5 s target. Also: toasts and the floating add button share the bottom-right corner.
 10. **Release.** Custom domain, README, then a week of daily use on the owner's phone before planning v1.
