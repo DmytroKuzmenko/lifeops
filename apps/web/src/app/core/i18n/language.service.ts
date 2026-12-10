@@ -1,32 +1,50 @@
 import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 
-import { Language, resolveInitialLanguage } from './language';
+import { SETTINGS_REPOSITORY } from '../data/tokens';
+import { defaultSettings, deviceTimeZone } from '../settings/default-settings';
+import { FALLBACK_LANGUAGE, type Language, resolveInitialLanguage } from './language';
 
-const STORAGE_KEY = 'lifeops.language';
+/** Where v0's first build kept the choice; migrated into settings on startup. */
+const LEGACY_STORAGE_KEY = 'lifeops.language';
 
 /**
- * Owns the active UI language (D-025).
- *
- * The choice is kept in localStorage for now; it moves to the settings store
- * together with the rest of persistence (V0-SCOPE step 3).
+ * Owns the active UI language (D-025). An explicit choice is stored in the settings record;
+ * until the user chooses, the language follows the browser.
  */
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
   private readonly transloco = inject(TranslocoService);
   private readonly document = inject(DOCUMENT);
-  private readonly current = signal<Language>('en');
+  private readonly settings = inject(SETTINGS_REPOSITORY);
+  private readonly current = signal<Language>(FALLBACK_LANGUAGE);
 
   readonly language = this.current.asReadonly();
 
-  init(): void {
+  async init(): Promise<void> {
     const browserLanguages = this.document.defaultView?.navigator.languages ?? [];
-    this.apply(resolveInitialLanguage(this.readStored(), browserLanguages));
+    try {
+      const stored = await this.settings.get();
+      if (stored) {
+        this.apply(stored.locale);
+        return;
+      }
+      const legacy = this.takeLegacyChoice();
+      const language = resolveInitialLanguage(legacy, browserLanguages);
+      this.apply(language);
+      if (legacy) {
+        await this.settings.save(defaultSettings(language, deviceTimeZone()));
+      }
+    } catch {
+      // Storage unavailable (e.g. blocked site data): still start in a sensible language.
+      this.apply(resolveInitialLanguage(null, browserLanguages));
+    }
   }
 
-  use(language: Language): void {
+  async use(language: Language): Promise<void> {
     this.apply(language);
-    this.writeStored(language);
+    const current = (await this.settings.get()) ?? defaultSettings(language, deviceTimeZone());
+    await this.settings.save({ ...current, locale: language });
   }
 
   private apply(language: Language): void {
@@ -35,19 +53,14 @@ export class LanguageService {
     this.document.documentElement.lang = language;
   }
 
-  private readStored(): string | null {
+  private takeLegacyChoice(): string | null {
     try {
-      return this.document.defaultView?.localStorage.getItem(STORAGE_KEY) ?? null;
+      const storage = this.document.defaultView?.localStorage;
+      const value = storage?.getItem(LEGACY_STORAGE_KEY) ?? null;
+      storage?.removeItem(LEGACY_STORAGE_KEY);
+      return value;
     } catch {
       return null;
-    }
-  }
-
-  private writeStored(language: Language): void {
-    try {
-      this.document.defaultView?.localStorage.setItem(STORAGE_KEY, language);
-    } catch {
-      // Storage can be unavailable (private mode, blocked site data); the choice then lasts for the session.
     }
   }
 }

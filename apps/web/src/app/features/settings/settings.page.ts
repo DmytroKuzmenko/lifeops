@@ -3,6 +3,8 @@ import {
   IonContent,
   IonHeader,
   IonItem,
+  IonLabel,
+  IonNote,
   IonList,
   IonListHeader,
   IonRadio,
@@ -13,6 +15,7 @@ import {
 import { TranslocoDirective } from '@jsverse/transloco';
 
 import { SUPPORTED_LANGUAGES, isSupportedLanguage } from '../../core/i18n/language';
+import { StoragePersistenceService } from '../../core/data/storage-persistence.service';
 import { LanguageService } from '../../core/i18n/language.service';
 
 @Component({
@@ -25,6 +28,8 @@ import { LanguageService } from '../../core/i18n/language.service';
     IonList,
     IonListHeader,
     IonItem,
+    IonLabel,
+    IonNote,
     IonRadioGroup,
     IonRadio,
     TranslocoDirective,
@@ -52,6 +57,15 @@ import { LanguageService } from '../../core/i18n/language.service';
             }
           </ion-radio-group>
         </ion-list>
+        <ion-list>
+          <ion-list-header>{{ t('settings.data') }}</ion-list-header>
+          <ion-item>
+            <ion-label>{{ t('settings.storage') }}</ion-label>
+            <ion-note slot="end" data-testid="storage-state">
+              {{ t('settings.storageState.' + storage.state()) }}
+            </ion-note>
+          </ion-item>
+        </ion-list>
       </ion-content>
     </ng-container>
   `,
@@ -59,11 +73,12 @@ import { LanguageService } from '../../core/i18n/language.service';
 })
 export class SettingsPage {
   protected readonly languages = inject(LanguageService);
+  protected readonly storage = inject(StoragePersistenceService);
   protected readonly supportedLanguages = SUPPORTED_LANGUAGES;
 
   protected onLanguageChange(value: unknown): void {
     if (isSupportedLanguage(value)) {
-      this.languages.use(value);
+      void this.languages.use(value);
     }
   }
 }

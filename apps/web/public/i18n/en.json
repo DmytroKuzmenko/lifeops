@@ -14,7 +14,15 @@
     "empty": "Completed activities will appear here, grouped by day."
   },
   "settings": {
-    "language": "Language"
+    "language": "Language",
+    "data": "Data",
+    "storage": "Storage",
+    "storageState": {
+      "unknown": "Checking…",
+      "persisted": "Persistent",
+      "best-effort": "Not guaranteed",
+      "unsupported": "Not supported"
+    }
   },
   "language": {
     "en": "English",

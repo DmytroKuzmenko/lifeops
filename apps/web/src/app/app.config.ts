@@ -13,6 +13,7 @@ import { provideTransloco } from '@jsverse/transloco';
 
 import { routes } from './app.routes';
 import { FALLBACK_LANGUAGE, SUPPORTED_LANGUAGES } from './core/i18n/language';
+import { StoragePersistenceService } from './core/data/storage-persistence.service';
 import { LanguageService } from './core/i18n/language.service';
 import { TranslocoHttpLoader } from './core/i18n/transloco-http-loader';
 
@@ -34,6 +35,10 @@ export const appConfig: ApplicationConfig = {
       loader: TranslocoHttpLoader,
     }),
     provideAppInitializer(() => inject(LanguageService).init()),
+    provideAppInitializer(() => {
+      // Fire and forget: the answer only feeds the settings screen.
+      void inject(StoragePersistenceService).request();
+    }),
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),
       registrationStrategy: 'registerWhenStable:30000',

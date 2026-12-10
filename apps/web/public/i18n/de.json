@@ -14,7 +14,15 @@
     "empty": "Erledigte Aktivitäten erscheinen hier, nach Tagen gruppiert."
   },
   "settings": {
-    "language": "Sprache"
+    "language": "Sprache",
+    "data": "Daten",
+    "storage": "Speicher",
+    "storageState": {
+      "unknown": "Wird geprüft…",
+      "persisted": "Dauerhaft",
+      "best-effort": "Nicht garantiert",
+      "unsupported": "Nicht unterstützt"
+    }
   },
   "language": {
     "en": "English",

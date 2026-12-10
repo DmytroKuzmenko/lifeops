@@ -13,7 +13,10 @@ export type DomainErrorCode =
   | 'segment.open'
   | 'segment.endBeforeStart'
   | 'segment.inFuture'
-  | 'segment.overlap';
+  | 'segment.overlap'
+  | 'import.invalidFile'
+  | 'import.unsupportedVersion'
+  | 'import.invalidRecord';
 
 export class DomainError extends Error {
   constructor(

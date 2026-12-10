@@ -206,7 +206,11 @@ One JSON document:
 }
 ```
 
-Soft-deleted records are included. Import into a non-empty database asks whether to **replace** or **merge**. Merge resolves conflicts by `id` and keeps the higher `updatedAt`.
+Soft-deleted records are included. Import into a non-empty database asks whether to **replace** or **merge**. Merge resolves conflicts by `id` and keeps the higher `updatedAt` (ties keep the device's version; a newer soft delete wins over an older live record). Settings belong to the device: merge keeps the current settings and only takes the imported ones when the device has none.
+
+Import validates every record and fails with the path of the first invalid field (e.g. `tasks[3].title`); files from a newer export version are refused.
+
+On the device, data lives in IndexedDB (Dexie) behind the repository ports in `packages/domain/src/ports.ts`. Ids are UUIDv7. The UI language is stored in `Settings.locale` once the user chooses one; until then it follows the browser.
 
 ## Future entities (outline only)
 
