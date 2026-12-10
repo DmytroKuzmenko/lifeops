@@ -139,11 +139,13 @@ One concrete occurrence of a task (D-005), whether it was timed, checked off, or
 
 - **start** creates an execution with one open `timer` segment.
 - **pause** closes the open segment. **resume** opens a new `timer` segment.
-- **stop** closes the open segment (if any) and sets `completedAt`.
+- **stop** closes the open segment (if any) and sets `completedAt` to the **end of the last segment**: the moment the activity actually stopped. Stopping a paused execution therefore completes it at the pause time, not when Stop was pressed.
+- A segment that would have zero length (pause/stop in the same millisecond as start) is dropped instead of stored.
 - **discard** of an open execution soft-deletes it (for accidental starts).
-- **check-off** creates a completed execution with no segments and `estimatedSeconds` snapshotted from the task.
+- **check-off** creates a completed execution with no segments and `estimatedSeconds` snapshotted from the task. It is allowed while a timer runs, because it creates no interval.
 - **manual entry** creates a completed execution with one `manual` segment.
-- **edit** of a segment's start or end sets that segment's `source` to `manual` (D-023).
+- **edit** of a segment's start or end sets that segment's `source` to `manual` (D-023); an edit that changes nothing keeps the source. Segments stay sorted by start, and a completed execution's `completedAt` follows the end of its last segment. The open segment of a running execution cannot be edited.
+- Manual and edited intervals must satisfy `end > start` and `end ≤ now`.
 
 ### Invariants
 
@@ -162,17 +164,23 @@ These rules feed history totals in v0 and analytics later.
 - **Day attribution:** segments are split at local midnight and each part counts toward its own day. A check-off's estimate counts toward the local day of `completedAt`.
 - **Day totals** use the union of all recorded intervals of the day so that overlapping executions are not double-counted. If intervals with different sources overlap, the more precise source wins: `timer` > `manual` > `reconstructed`. Estimates have no interval and are added separately.
 - **Roll-up** (v1): time goes task → project → area along a single chain (D-021).
+- **History feed:** an execution is listed under the local day of its first segment's start, or of `completedAt` for a check-off. Day totals still use the attribution rules above, so an entry crossing midnight is listed once but counted in both days.
 
 ## Search ranking
 
 Inputs: query `q`, all non-archived tasks, execution history.
 
-- Matching: fuzzy match of `q` against `title` and `aliases`, accent- and case-insensitive. Results start at 2 characters (tunable).
+- Matching: fuzzy match of `q` against `title` and `aliases`, accent- and case-insensitive (`ß` → `ss`). Results start at 2 characters (tunable).
+- `textRelevance` (0..1): exact match = 1. Otherwise every query word must match a candidate word, scored exact word 1 > word prefix 0.85 > substring 0.7 > typo 0.55 (−0.1 per extra edit). Typos are edit distance with adjacent swaps, compared against the whole word and against its prefix of the same length (so a typo while still typing matches). Allowed edits: 0 below 4 characters, 1 below 8, otherwise 2. The word average is scaled by 0.95; a candidate that starts with the whole query scores at least 0.9.
+- An alias match counts × 0.95, so the title wins a tie with an alias.
 - `score = textRelevance × (1 + w_f × frequency30d + w_r × recency)`, where
   - `frequency30d` = completed executions in the last 30 days, normalized to 0..1 across tasks;
   - `recency` = `exp(-daysSinceLastUse / 7)`.
 - Weights `w_f` and `w_r` start at 0.5 and are tuned with real usage. The function is pure and unit-tested.
-- **Recent / frequent** on the home screen: top tasks by `frequency30d + recency`, excluding favorites.
+- Equal scores are ordered by title, then id, so results are stable.
+- **Recent / frequent** on the home screen: top tasks by `frequency30d + recency`, excluding favorites, archived and never-used tasks.
+
+The implementation lives in `packages/domain` (pure TypeScript, no framework dependencies; time and ids are injected through `DomainContext`).
 
 ## Settings
 

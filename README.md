@@ -6,7 +6,7 @@ The project starts as a tool for one primary user, but the data model and archit
 
 ## Current status
 
-Discovery for the first slice is complete. Implementation of **v0** (a local-only, installable PWA) is starting. See the [roadmap](docs/ROADMAP.md) and the [v0 scope](docs/V0-SCOPE.md).
+Discovery for the first slice is complete. Implementation of **v0** (a local-only, installable PWA) is in progress. Live build: **https://lifeops.kuzmenko.dev**. See the [roadmap](docs/ROADMAP.md) and the [v0 scope](docs/V0-SCOPE.md).
 
 ## Tech stack
 
@@ -37,7 +37,9 @@ Requirements: Node.js 24 (see `.node-version`) and pnpm via Corepack (`corepack 
 ```bash
 pnpm install
 pnpm start                 # dev server at http://localhost:4200
-pnpm --filter web test     # unit tests (Vitest)
+pnpm test                  # all unit tests (domain + web)
+pnpm typecheck             # TypeScript checks
+pnpm --filter web test     # web unit tests (Vitest)
 pnpm --filter web lint     # ESLint
 pnpm --filter web e2e      # Playwright, mobile viewport (needs `playwright install chromium`)
 pnpm build                 # production build with service worker
@@ -47,6 +49,7 @@ Repository layout:
 
 ```
 apps/web/        Angular + Ionic PWA
+packages/domain/ domain model and rules (framework-free TypeScript, test-first)
 docs/            product and architecture documentation
 .github/         CI/CD (lint → unit → build → e2e → Cloudflare Pages)
 ```
