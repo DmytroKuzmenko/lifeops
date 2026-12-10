@@ -1,13 +1,11 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
-import {
-  ActionSheetController,
-  AlertController,
-  NavController,
-  ToastController,
-} from '@ionic/angular';
+import { ActionSheetController } from '@ionic/angular/action-sheet-controller';
+import { AlertController } from '@ionic/angular/alert-controller';
+import { NavController } from '@ionic/angular/nav-controller';
+import { ToastController } from '@ionic/angular/toast-controller';
 import { TranslocoService } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
-import { checkmarkDone, close, createOutline, play } from 'ionicons/icons';
+import { checkmarkDone, close, createOutline, play, timeOutline } from 'ionicons/icons';
 
 import { type Task, recordedSeconds } from '@lifeops/domain';
 
@@ -34,7 +32,7 @@ export class LaunchService {
   private readonly document = inject(DOCUMENT);
 
   constructor() {
-    addIcons({ checkmarkDone, close, createOutline, play });
+    addIcons({ checkmarkDone, close, createOutline, play, timeOutline });
   }
 
   /** One tap: run the task's default mode (D-024). */
@@ -56,6 +54,12 @@ export class LaunchService {
           text: this.t('actions.checkOff'),
           icon: 'checkmark-done',
           handler: () => void this.checkOff(task),
+        },
+        {
+          text: this.t('actions.manualEntry'),
+          icon: 'time-outline',
+          handler: () =>
+            void this.nav.navigateForward(['/history/new'], { queryParams: { taskId: task.id } }),
         },
         {
           text: this.t('actions.edit'),

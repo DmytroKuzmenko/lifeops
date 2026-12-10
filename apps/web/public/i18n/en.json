@@ -35,7 +35,8 @@
   "actions": {
     "startTimer": "Start timer",
     "checkOff": "Check off",
-    "edit": "Edit task"
+    "edit": "Edit task",
+    "manualEntry": "Add manual entry"
   },
   "tasks": {
     "title": "Tasks",
@@ -102,7 +103,44 @@
     "undone": "Undone"
   },
   "history": {
-    "empty": "Completed activities will appear here, grouped by day."
+    "title": "History",
+    "empty": "Completed activities will appear here, grouped by day.",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "add": "Add entry",
+    "checkedOffAt": "Checked off at {{time}}",
+    "parts": "{{count}} parts",
+    "running": "Running",
+    "paused": "Paused",
+    "source": {
+      "timer": "Timer",
+      "manual": "Manual",
+      "reconstructed": "Reconstructed",
+      "estimated": "Estimated"
+    },
+    "noTime": "No time recorded"
+  },
+  "entry": {
+    "newTitle": "Add entry",
+    "editTitle": "Edit entry",
+    "task": "Task",
+    "chooseTask": "Choose a task",
+    "date": "Date",
+    "start": "Start",
+    "end": "End",
+    "nextDay": "Ends the next day",
+    "segment": "Part {{index}}",
+    "runningSegment": "Still running",
+    "checkedOff": "Checked off at {{time}} on {{date}}",
+    "estimate": "Estimated time: {{duration}}",
+    "taskRequired": "Choose a task.",
+    "saved": "Entry saved",
+    "deleted": "Entry deleted",
+    "deleteConfirmTitle": "Delete entry?",
+    "deleteConfirmMessage": "This entry will be removed from your history.",
+    "overlapTitle": "Overlapping time",
+    "overlapMessage": "This entry overlaps with: {{titles}}. Overlapping time is counted only once in daily totals. Save anyway?",
+    "saveAnyway": "Save anyway"
   },
   "settings": {
     "language": "Language",

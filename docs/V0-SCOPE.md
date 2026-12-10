@@ -34,7 +34,7 @@ Projects, areas and time goals in the UI; recurrence and reminders; execution pa
 ### F2 — Home screen
 - [x] Opening the app shows Favorites and Recent/frequent tiles. The keyboard does not open automatically.
 - [x] A favorite task starts or completes with **one tap** from the home screen.
-- [ ] A long press on a tile offers: start timer, check off, add manual entry, edit task. *(All but manual entry are done; manual entry is added with F6.)*
+- [x] A long press on a tile offers: start timer, check off, add manual entry, edit task.
 - [x] Recent/frequent shows up to 8 tasks that are not favorites, ordered per the ranking rule in DOMAIN-MODEL.md.
 - [x] With an empty catalog, the home screen shows a call to action to create a first task.
 
@@ -57,17 +57,17 @@ Projects, areas and time goals in the UI; recurrence and reminders; execution pa
 - [x] An open execution can be discarded (with confirmation).
 
 ### F6 — Manual entry and editing
-- [ ] A past execution can be added with task, date, start time and end time. It is saved with one `manual` segment.
-- [ ] Segment start/end of any execution can be edited. Editing a `timer` segment changes its source to `manual`.
-- [ ] Invalid input (end ≤ start, end in the future, overlap with another segment of the same execution) is rejected with a clear message.
-- [ ] Overlap with another execution shows a warning but can be saved.
-- [ ] An execution can be deleted with confirmation.
+- [x] A past execution can be added with task, date, start time and end time. It is saved with one `manual` segment.
+- [x] Segment start/end of any execution can be edited. Editing a `timer` segment changes its source to `manual`.
+- [x] Invalid input (end ≤ start, end in the future, overlap with another segment of the same execution) is rejected with a clear message.
+- [x] Overlap with another execution shows a warning but can be saved.
+- [x] An execution can be deleted with confirmation.
 
 ### F7 — History
-- [ ] History is grouped by local day, newest first, and loads more days on scroll.
-- [ ] Each entry shows task, time range (or "checked off at HH:mm"), duration and a source badge: Timer / Manual / Estimated.
-- [ ] Each day shows its total split by source, e.g. `3h 10m timer · 40m manual · 30m estimated`. Overlaps are not double-counted.
-- [ ] Segments that cross midnight are attributed to each day correctly (unit-tested).
+- [x] History is grouped by local day, newest first, and loads more days on scroll.
+- [x] Each entry shows task, time range (or "checked off at HH:mm"), duration and a source badge: Timer / Manual / Estimated.
+- [x] Each day shows its total split by source, e.g. `3h 10m timer · 40m manual · 30m estimated`. Overlaps are not double-counted.
+- [x] Segments that cross midnight are attributed to each day correctly (unit-tested).
 
 ### F8 — Settings and data
 - [ ] Language switches between English and German instantly, and the choice persists. All UI strings exist in both languages.
@@ -109,5 +109,5 @@ Each step ends in a working, deployed state.
 6. **Home and search (F2, F3).**
 7. **History and manual entry (F6, F7).**
 8. **Settings, first run, demo data (F8, F9).**
-9. **PWA polish and non-functional checks (F10).** Install, offline, update flow, performance pass on the phone. Known item: Ionic 9's single entry point plus esbuild's reachability-based chunking pulls components used only by lazy pages into the initial bundle (~1.1 MB raw / ~230 KB gzip after step 4). Measure real cold start first; fix only if it misses the 1.5 s target. Also: toasts and the floating add button share the bottom-right corner.
+9. **PWA polish and non-functional checks (F10).** Install, offline, update flow, performance pass on the phone. Ionic 9's single entry point combined with esbuild's reachability-based chunking pulled lazy-page components into the initial bundle (1.32 MB raw by step 7); importing from per-component entry points (`@ionic/angular/ion-button`, …, enforced by ESLint) brought it to ~0.93 MB raw / ~215 KB gzip. Still measure the real cold start on the phone. Also: toasts and the floating add button share the bottom-right corner.
 10. **Release.** Custom domain, README, then a week of daily use on the owner's phone before planning v1.

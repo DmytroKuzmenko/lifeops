@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { groupExecutionsByDay, summarizeDay } from '../src/accounting';
+import {
+  datesWithRecordedTime,
+  groupExecutionsByDay,
+  sourcesOf,
+  summarizeDay,
+} from '../src/accounting';
 import type { Execution } from '../src/types';
 import { checkedOff, makeExecution, timed } from './helpers';
 
@@ -86,5 +91,49 @@ describe('groupExecutionsByDay', () => {
     expect(groups.map((g) => g.date)).toEqual(['2026-12-10', '2026-12-09']);
     expect(groups[0]?.executions.map((e) => e.id)).toEqual(['evening', 'morning']);
     expect(groups[1]?.executions.map((e) => e.id)).toEqual(['previous']);
+  });
+});
+
+describe('sourcesOf', () => {
+  it('lists the distinct sources of an execution in precision order', () => {
+    const mixed = timed(
+      'm',
+      't',
+      ['2026-12-10T08:00:00Z', '2026-12-10T08:30:00Z', 'manual'],
+      ['2026-12-10T09:00:00Z', '2026-12-10T09:30:00Z'],
+      ['2026-12-10T10:00:00Z', '2026-12-10T10:30:00Z', 'manual'],
+    );
+    expect(sourcesOf(mixed)).toEqual(['timer', 'manual']);
+  });
+
+  it('reports estimated for a check-off with an estimate, nothing without one', () => {
+    expect(sourcesOf(checkedOff('c', 't', '2026-12-10T12:00:00Z', 600))).toEqual(['estimated']);
+    expect(sourcesOf(checkedOff('c', 't', '2026-12-10T12:00:00Z', null))).toEqual([]);
+  });
+});
+
+describe('datesWithRecordedTime', () => {
+  it('lists every local day that a recorded interval touches, including running ones', () => {
+    const executions = [
+      // 23:30 Dec 9 → 00:30 Dec 10 Berlin
+      timed('late', 't', ['2026-12-09T22:30:00Z', '2026-12-09T23:30:00Z']),
+      makeExecution({
+        id: 'running',
+        status: 'running',
+        segments: [{ start: '2026-12-12T08:00:00Z', end: null, source: 'timer' }],
+      }),
+      checkedOff('check', 't', '2026-12-15T10:00:00Z', 600),
+      {
+        ...timed('deleted', 't', ['2026-12-20T08:00:00Z', '2026-12-20T09:00:00Z']),
+        deletedAt: 'x',
+      },
+    ];
+    const now = Date.parse('2026-12-13T09:00:00Z');
+    expect(datesWithRecordedTime(executions, TZ, now)).toEqual([
+      '2026-12-09',
+      '2026-12-10',
+      '2026-12-12',
+      '2026-12-13',
+    ]);
   });
 });

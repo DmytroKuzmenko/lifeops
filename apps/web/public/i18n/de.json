@@ -35,7 +35,8 @@
   "actions": {
     "startTimer": "Timer starten",
     "checkOff": "Abhaken",
-    "edit": "Aufgabe bearbeiten"
+    "edit": "Aufgabe bearbeiten",
+    "manualEntry": "Manuellen Eintrag hinzufügen"
   },
   "tasks": {
     "title": "Aufgaben",
@@ -102,7 +103,44 @@
     "undone": "Rückgängig gemacht"
   },
   "history": {
-    "empty": "Erledigte Aktivitäten erscheinen hier, nach Tagen gruppiert."
+    "title": "Verlauf",
+    "empty": "Erledigte Aktivitäten erscheinen hier, nach Tagen gruppiert.",
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "add": "Eintrag hinzufügen",
+    "checkedOffAt": "Abgehakt um {{time}}",
+    "parts": "{{count}} Teile",
+    "running": "Läuft",
+    "paused": "Pausiert",
+    "source": {
+      "timer": "Timer",
+      "manual": "Manuell",
+      "reconstructed": "Rekonstruiert",
+      "estimated": "Geschätzt"
+    },
+    "noTime": "Keine Zeit erfasst"
+  },
+  "entry": {
+    "newTitle": "Eintrag hinzufügen",
+    "editTitle": "Eintrag bearbeiten",
+    "task": "Aufgabe",
+    "chooseTask": "Aufgabe wählen",
+    "date": "Datum",
+    "start": "Beginn",
+    "end": "Ende",
+    "nextDay": "Endet am nächsten Tag",
+    "segment": "Teil {{index}}",
+    "runningSegment": "Läuft noch",
+    "checkedOff": "Abgehakt um {{time}} am {{date}}",
+    "estimate": "Geschätzte Zeit: {{duration}}",
+    "taskRequired": "Wähle eine Aufgabe.",
+    "saved": "Eintrag gespeichert",
+    "deleted": "Eintrag gelöscht",
+    "deleteConfirmTitle": "Eintrag löschen?",
+    "deleteConfirmMessage": "Dieser Eintrag wird aus deinem Verlauf entfernt.",
+    "overlapTitle": "Überschneidung",
+    "overlapMessage": "Dieser Eintrag überschneidet sich mit: {{titles}}. Überschneidende Zeit wird in den Tagessummen nur einmal gezählt. Trotzdem speichern?",
+    "saveAnyway": "Trotzdem speichern"
   },
   "settings": {
     "language": "Sprache",

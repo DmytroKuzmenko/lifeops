@@ -1,5 +1,5 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
-import { ToastController } from '@ionic/angular';
+import { ToastController } from '@ionic/angular/toast-controller';
 import { TranslocoService } from '@jsverse/transloco';
 
 import { DomainError } from '@lifeops/domain';

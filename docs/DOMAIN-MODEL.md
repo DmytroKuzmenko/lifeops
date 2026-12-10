@@ -164,7 +164,7 @@ These rules feed history totals in v0 and analytics later.
 - **Day attribution:** segments are split at local midnight and each part counts toward its own day. A check-off's estimate counts toward the local day of `completedAt`.
 - **Day totals** use the union of all recorded intervals of the day so that overlapping executions are not double-counted. If intervals with different sources overlap, the more precise source wins: `timer` > `manual` > `reconstructed`. Estimates have no interval and are added separately.
 - **Roll-up** (v1): time goes task → project → area along a single chain (D-021).
-- **History feed:** an execution is listed under the local day of its first segment's start, or of `completedAt` for a check-off. Day totals still use the attribution rules above, so an entry crossing midnight is listed once but counted in both days.
+- **History feed:** an execution is listed under the local day of its first segment's start, or of `completedAt` for a check-off. Day totals still use the attribution rules above, so an entry crossing midnight is listed once but counted in both days; a day reached only by such time still appears in the feed, with its total and no entries.
 
 ## Search ranking
 

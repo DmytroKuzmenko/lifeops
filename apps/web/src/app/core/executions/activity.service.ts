@@ -4,8 +4,12 @@ import {
   DomainError,
   type Execution,
   type Task,
+  type IntervalInput,
   checkOff,
+  createManualExecution,
   deleteExecution,
+  editSegment,
+  findOverlappingExecutions,
   discardExecution,
   pauseExecution,
   recordedSeconds,
@@ -79,11 +83,53 @@ export class ActivityService {
   }
 
   /** Reverts a just-completed execution (the Undo of a check-off). */
-  async undo(executionId: string): Promise<void> {
+  undo(executionId: string): Promise<void> {
+    return this.remove(executionId);
+  }
+
+  /** Deletes a completed execution from history. */
+  async remove(executionId: string): Promise<void> {
     const execution = await this.executions.get(executionId);
     if (execution) {
       await this.executions.save(deleteExecution(execution, this.ctx));
     }
+  }
+
+  /** Builds, without saving, a manual entry (F6). Throws domain validation errors. */
+  async prepareManual(taskId: string, interval: IntervalInput): Promise<Execution> {
+    return createManualExecution(await this.requireTask(taskId), interval, this.ctx);
+  }
+
+  /**
+   * Builds, without saving, an execution with edited segments. `index` refers to the
+   * segment order as loaded, which stays meaningful while edits re-sort the segments.
+   */
+  async prepareEdit(
+    executionId: string,
+    changes: readonly (IntervalInput & { index: number })[],
+  ): Promise<Execution> {
+    const original = await this.executions.get(executionId);
+    if (!original) {
+      throw new Error(`Execution ${executionId} not found`);
+    }
+    let draft = original;
+    for (const change of changes) {
+      const before = original.segments[change.index];
+      const index = draft.segments.findIndex(
+        (s) => s.start === before?.start && s.end === before?.end,
+      );
+      draft = editSegment(draft, index, change, this.ctx);
+    }
+    return draft;
+  }
+
+  /** Other executions whose time overlaps `candidate`; a warning, not an error (D-023). */
+  async overlapsWith(candidate: Execution): Promise<Execution[]> {
+    return findOverlappingExecutions(candidate, await this.executions.list(), Date.now());
+  }
+
+  async save(execution: Execution): Promise<void> {
+    await this.executions.save(execution);
   }
 
   private async changeOpen(apply: (open: Execution) => Execution): Promise<Execution> {

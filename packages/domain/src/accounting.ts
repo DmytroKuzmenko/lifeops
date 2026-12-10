@@ -1,5 +1,5 @@
 import { toMs } from './instant';
-import { localDateOf, localDayBounds } from './time-zone';
+import { addDays, localDateOf, localDayBounds } from './time-zone';
 import type { DurationSource, Execution, LocalDate, TimeSource } from './types';
 
 type Interval = [start: number, end: number];
@@ -136,4 +136,37 @@ function uncoveredMs([start, end]: Interval, covered: readonly Interval[]): numb
 
 function toSeconds(ms: number): number {
   return Math.floor(ms / 1000);
+}
+
+/** Distinct sources of an execution's time, most precise first; `estimated` for a check-off. */
+export function sourcesOf(execution: Execution): DurationSource[] {
+  if (execution.segments.length === 0) {
+    return execution.estimatedSeconds !== null ? ['estimated'] : [];
+  }
+  return SOURCE_PRIORITY.filter((source) => execution.segments.some((s) => s.source === source));
+}
+
+/**
+ * Local days touched by recorded (non-estimated) time, sorted ascending. A segment crossing
+ * midnight touches both days, so the history can show a total for a day that has no entry
+ * of its own. Open segments count up to `nowMs`.
+ */
+export function datesWithRecordedTime(
+  executions: readonly Execution[],
+  timeZone: string,
+  nowMs: number,
+): LocalDate[] {
+  const dates = new Set<LocalDate>();
+  for (const execution of executions) {
+    if (execution.deletedAt !== null) continue;
+    for (const segment of execution.segments) {
+      const endMs = segment.end === null ? nowMs : toMs(segment.end);
+      let date = localDateOf(segment.start, timeZone);
+      while (localDayBounds(date, timeZone).startMs < endMs) {
+        dates.add(date);
+        date = addDays(date, 1);
+      }
+    }
+  }
+  return [...dates].sort();
 }

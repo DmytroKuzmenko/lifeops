@@ -15,6 +15,18 @@ module.exports = defineConfig([
     ],
     processor: angular.processInlineTemplates,
     rules: {
+      // Ionic's single entry point defeats esbuild chunking and bloats the initial bundle.
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@ionic/angular',
+              message: 'Import from the per-component entry point, e.g. @ionic/angular/ion-button.',
+            },
+          ],
+        },
+      ],
       '@angular-eslint/directive-selector': [
         'error',
         {

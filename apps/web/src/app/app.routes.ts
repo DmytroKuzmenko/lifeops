@@ -33,6 +33,16 @@ export const routes: Routes = [
         loadComponent: () => import('./features/tasks/task-edit.page').then((m) => m.TaskEditPage),
       },
       {
+        path: 'history/new',
+        loadComponent: () =>
+          import('./features/history/entry-edit.page').then((m) => m.EntryEditPage),
+      },
+      {
+        path: 'history/:id',
+        loadComponent: () =>
+          import('./features/history/entry-edit.page').then((m) => m.EntryEditPage),
+      },
+      {
         path: 'history',
         loadComponent: () => import('./features/history/history.page').then((m) => m.HistoryPage),
       },

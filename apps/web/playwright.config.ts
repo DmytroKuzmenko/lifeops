@@ -18,7 +18,8 @@ export default defineConfig({
     {
       // Mobile-first (D-001): the reference viewport is an Android phone.
       name: 'mobile-chrome',
-      use: { ...devices['Pixel 7'] },
+      // A fixed zone keeps day boundaries deterministic on any machine.
+      use: { ...devices['Pixel 7'], timezoneId: 'Europe/Berlin', locale: 'en-US' },
     },
   ],
   webServer: {
