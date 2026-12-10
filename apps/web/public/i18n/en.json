@@ -1,0 +1,23 @@
+{
+  "app": {
+    "name": "LifeOps"
+  },
+  "tabs": {
+    "home": "Home",
+    "history": "History",
+    "settings": "Settings"
+  },
+  "home": {
+    "empty": "Your favorite and recent tasks will appear here."
+  },
+  "history": {
+    "empty": "Completed activities will appear here, grouped by day."
+  },
+  "settings": {
+    "language": "Language"
+  },
+  "language": {
+    "en": "English",
+    "de": "Deutsch"
+  }
+}

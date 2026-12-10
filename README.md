@@ -30,6 +30,27 @@ Discovery for the first slice is complete. Implementation of **v0** (a local-onl
 - AI integration should be optional and provider-independent.
 - Exporting selected data as structured text for manual analysis in ChatGPT, Claude, or another AI should work even without API/MCP integration.
 
+## Development
+
+Requirements: Node.js 24 (see `.node-version`) and pnpm via Corepack (`corepack enable pnpm`).
+
+```bash
+pnpm install
+pnpm start                 # dev server at http://localhost:4200
+pnpm --filter web test     # unit tests (Vitest)
+pnpm --filter web lint     # ESLint
+pnpm --filter web e2e      # Playwright, mobile viewport (needs `playwright install chromium`)
+pnpm build                 # production build with service worker
+```
+
+Repository layout:
+
+```
+apps/web/        Angular + Ionic PWA
+docs/            product and architecture documentation
+.github/         CI/CD (lint → unit → build → e2e → Cloudflare Pages)
+```
+
 ## Documentation
 
 - [Concept](docs/CONCEPT.md)

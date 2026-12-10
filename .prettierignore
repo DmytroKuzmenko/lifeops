@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+dist
+coverage
+.angular
+playwright-report
+test-results
+*.md
