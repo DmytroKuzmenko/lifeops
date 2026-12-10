@@ -1,10 +1,36 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { IonContent, IonHeader, IonText, IonTitle, IonToolbar } from '@ionic/angular';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import {
+  IonButton,
+  IonContent,
+  IonHeader,
+  IonIcon,
+  IonText,
+  IonTitle,
+  IonToolbar,
+} from '@ionic/angular';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { addIcons } from 'ionicons';
+import { add, search } from 'ionicons/icons';
 
+import { LaunchpadService } from '../../core/tasks/launchpad.service';
+import { TaskTileComponent } from './task-tile.component';
+
+/** Home: favorites and recent/frequent tiles for one-tap launch (V0-SCOPE F2). */
 @Component({
   selector: 'app-home-page',
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonText, TranslocoDirective],
+  imports: [
+    RouterLink,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonButton,
+    IonIcon,
+    IonText,
+    TranslocoDirective,
+    TaskTileComponent,
+  ],
   template: `
     <ng-container *transloco="let t">
       <ion-header>
@@ -13,12 +39,107 @@ import { TranslocoDirective } from '@jsverse/transloco';
         </ion-toolbar>
       </ion-header>
       <ion-content class="ion-padding">
-        <ion-text color="medium">
-          <p>{{ t('home.empty') }}</p>
-        </ion-text>
+        @if (launchpad.loaded()) {
+          @if (launchpad.isCatalogEmpty()) {
+            <div class="empty" data-testid="home-empty">
+              <h2>{{ t('home.emptyTitle') }}</h2>
+              <ion-text color="medium">
+                <p>{{ t('home.emptyText') }}</p>
+              </ion-text>
+              <ion-button routerLink="/tasks/new" data-testid="create-first-task">
+                <ion-icon slot="start" name="add" />
+                {{ t('home.createFirst') }}
+              </ion-button>
+            </div>
+          } @else {
+            <button
+              type="button"
+              class="search"
+              routerLink="/home/search"
+              data-testid="open-search"
+            >
+              <ion-icon name="search" aria-hidden="true" />
+              <span>{{ t('search.placeholder') }}</span>
+            </button>
+
+            @if (launchpad.favorites().length) {
+              <h3>{{ t('home.favorites') }}</h3>
+              <div class="grid" data-testid="favorite-tiles">
+                @for (task of launchpad.favorites(); track task.id) {
+                  <app-task-tile [task]="task" />
+                }
+              </div>
+            }
+
+            @if (launchpad.recent().length) {
+              <h3>{{ t('home.recent') }}</h3>
+              <div class="grid" data-testid="recent-tiles">
+                @for (task of launchpad.recent(); track task.id) {
+                  <app-task-tile [task]="task" />
+                }
+              </div>
+            }
+
+            @if (!launchpad.favorites().length && !launchpad.recent().length) {
+              <ion-text color="medium">
+                <p data-testid="home-no-tiles">{{ t('home.noTiles') }}</p>
+              </ion-text>
+            } @else {
+              <ion-text color="medium">
+                <p class="hint">{{ t('home.hold') }}</p>
+              </ion-text>
+            }
+          }
+        }
       </ion-content>
     </ng-container>
   `,
+  styles: `
+    .search {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--ion-color-step-50, #f2f2f2);
+      color: var(--ion-color-medium);
+      font: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .search ion-icon {
+      font-size: 20px;
+    }
+    h3 {
+      margin: 24px 0 12px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ion-color-medium);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+    }
+    .empty {
+      text-align: center;
+      margin-top: 15vh;
+    }
+    .hint {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HomePage {}
+export class HomePage {
+  protected readonly launchpad = inject(LaunchpadService);
+
+  constructor() {
+    addIcons({ add, search });
+  }
+}

@@ -1,6 +1,13 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
-import { AlertController, ToastController } from '@ionic/angular';
+import {
+  ActionSheetController,
+  AlertController,
+  NavController,
+  ToastController,
+} from '@ionic/angular';
 import { TranslocoService } from '@jsverse/transloco';
+import { addIcons } from 'ionicons';
+import { checkmarkDone, close, createOutline, play } from 'ionicons/icons';
 
 import { type Task, recordedSeconds } from '@lifeops/domain';
 
@@ -20,13 +27,45 @@ export class LaunchService {
   private readonly catalog = inject(TaskCatalogService);
   private readonly feedback = inject(FeedbackService);
   private readonly alerts = inject(AlertController);
+  private readonly actionSheets = inject(ActionSheetController);
+  private readonly nav = inject(NavController);
   private readonly toasts = inject(ToastController);
   private readonly transloco = inject(TranslocoService);
   private readonly document = inject(DOCUMENT);
 
+  constructor() {
+    addIcons({ checkmarkDone, close, createOutline, play });
+  }
+
   /** One tap: run the task's default mode (D-024). */
   launch(task: Task): Promise<void> {
     return task.defaultMode === 'check' ? this.checkOff(task) : this.startTimer(task);
+  }
+
+  /** Long press: offer every way to record the task (D-024). */
+  async chooseAction(task: Task): Promise<void> {
+    const sheet = await this.actionSheets.create({
+      header: task.title,
+      buttons: [
+        {
+          text: this.t('actions.startTimer'),
+          icon: 'play',
+          handler: () => void this.startTimer(task),
+        },
+        {
+          text: this.t('actions.checkOff'),
+          icon: 'checkmark-done',
+          handler: () => void this.checkOff(task),
+        },
+        {
+          text: this.t('actions.edit'),
+          icon: 'create-outline',
+          handler: () => void this.nav.navigateForward(['/tasks', task.id]),
+        },
+        { text: this.t('common.cancel'), icon: 'close', role: 'cancel' },
+      ],
+    });
+    await sheet.present();
   }
 
   async startTimer(task: Task): Promise<void> {

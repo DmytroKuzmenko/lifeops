@@ -32,18 +32,18 @@ Projects, areas and time goals in the UI; recurrence and reminders; execution pa
 - [x] Archived tasks are listed in a separate "Archived" view and can be restored.
 
 ### F2 — Home screen
-- [ ] Opening the app shows Favorites and Recent/frequent tiles. The keyboard does not open automatically.
-- [ ] A favorite task starts or completes with **one tap** from the home screen.
-- [ ] A long press on a tile offers: start timer, check off, add manual entry, edit task.
-- [ ] Recent/frequent shows up to 8 tasks that are not favorites, ordered per the ranking rule in DOMAIN-MODEL.md.
-- [ ] With an empty catalog, the home screen shows a call to action to create a first task.
+- [x] Opening the app shows Favorites and Recent/frequent tiles. The keyboard does not open automatically.
+- [x] A favorite task starts or completes with **one tap** from the home screen.
+- [ ] A long press on a tile offers: start timer, check off, add manual entry, edit task. *(All but manual entry are done; manual entry is added with F6.)*
+- [x] Recent/frequent shows up to 8 tasks that are not favorites, ordered per the ranking rule in DOMAIN-MODEL.md.
+- [x] With an empty catalog, the home screen shows a call to action to create a first task.
 
 ### F3 — Search
-- [ ] Search opens with one tap. Results appear from the 2nd typed character.
-- [ ] Typos are tolerated: e.g. `redaing` finds *Reading*, and an alias such as `film` finds *Watch a movie*.
-- [ ] Among equally relevant matches, more frequently and more recently used tasks rank higher (unit-tested).
-- [ ] A result can be launched with one tap (default mode) or long-pressed for alternatives.
-- [ ] If nothing matches, the user can create a task with the typed title in one tap.
+- [x] Search opens with one tap. Results appear from the 2nd typed character.
+- [x] Typos are tolerated: e.g. `redaing` finds *Reading*, and an alias such as `film` finds *Watch a movie*.
+- [x] Among equally relevant matches, more frequently and more recently used tasks rank higher (unit-tested).
+- [x] A result can be launched with one tap (default mode) or long-pressed for alternatives.
+- [x] If nothing matches, the user can create a task with the typed title in one tap.
 
 ### F4 — Check-off
 - [x] Checking off creates a completed execution with no segments and `estimatedSeconds` copied from the task's default duration (or null).

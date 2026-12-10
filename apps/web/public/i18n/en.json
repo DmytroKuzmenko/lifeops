@@ -15,7 +15,27 @@
     "back": "Back"
   },
   "home": {
-    "empty": "Your favorite and recent tasks will appear here."
+    "favorites": "Favorites",
+    "recent": "Recent & frequent",
+    "emptyTitle": "Welcome to LifeOps",
+    "emptyText": "Add the activities you do regularly. Favorites and recently used tasks appear here, ready to start with one tap.",
+    "createFirst": "Create your first task",
+    "noTiles": "Mark tasks as favorites or start using them — they will appear here.",
+    "running": "Running",
+    "paused": "Paused",
+    "hold": "Tap to start · hold for more"
+  },
+  "search": {
+    "placeholder": "Search tasks",
+    "hint": "Type at least 2 characters.",
+    "noMatches": "Nothing found for \"{{query}}\".",
+    "create": "Create \"{{query}}\"",
+    "created": "Task created"
+  },
+  "actions": {
+    "startTimer": "Start timer",
+    "checkOff": "Check off",
+    "edit": "Edit task"
   },
   "tasks": {
     "title": "Tasks",

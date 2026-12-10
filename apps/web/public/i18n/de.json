@@ -15,7 +15,27 @@
     "back": "Zurück"
   },
   "home": {
-    "empty": "Hier erscheinen deine Favoriten und zuletzt genutzten Aufgaben."
+    "favorites": "Favoriten",
+    "recent": "Zuletzt & häufig",
+    "emptyTitle": "Willkommen bei LifeOps",
+    "emptyText": "Lege die Aktivitäten an, die du regelmäßig machst. Favoriten und zuletzt genutzte Aufgaben erscheinen hier und starten mit einem Tipp.",
+    "createFirst": "Erste Aufgabe anlegen",
+    "noTiles": "Markiere Aufgaben als Favoriten oder nutze sie – dann erscheinen sie hier.",
+    "running": "Läuft",
+    "paused": "Pausiert",
+    "hold": "Tippen zum Starten · halten für mehr"
+  },
+  "search": {
+    "placeholder": "Aufgaben suchen",
+    "hint": "Gib mindestens 2 Zeichen ein.",
+    "noMatches": "Nichts gefunden für „{{query}}“.",
+    "create": "„{{query}}“ anlegen",
+    "created": "Aufgabe angelegt"
+  },
+  "actions": {
+    "startTimer": "Timer starten",
+    "checkOff": "Abhaken",
+    "edit": "Aufgabe bearbeiten"
   },
   "tasks": {
     "title": "Aufgaben",

@@ -12,6 +12,10 @@ export const routes: Routes = [
         loadComponent: () => import('./features/home/home.page').then((m) => m.HomePage),
       },
       {
+        path: 'home/search',
+        loadComponent: () => import('./features/search/search.page').then((m) => m.SearchPage),
+      },
+      {
         path: 'tasks',
         loadComponent: () => import('./features/tasks/task-list.page').then((m) => m.TaskListPage),
       },
