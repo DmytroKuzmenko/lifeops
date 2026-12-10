@@ -59,6 +59,28 @@
     "historyHint": "Diese Aufgabe hat einen Verlauf und kann daher nur archiviert, nicht gelöscht werden.",
     "saved": "Aufgabe gespeichert"
   },
+  "timer": {
+    "start": "{{title}} starten",
+    "checkOff": "{{title}} abhaken",
+    "running": "Läuft",
+    "paused": "Pausiert",
+    "pause": "Pause",
+    "resume": "Fortsetzen",
+    "stop": "Stopp",
+    "more": "Weitere Aktionen",
+    "discard": "Verwerfen",
+    "discardTitle": "Timer verwerfen?",
+    "discardMessage": "Die für „{{title}}“ erfasste Zeit wird nicht gespeichert.",
+    "switchTitle": "Aktivität wechseln?",
+    "switchMessage": "„{{current}}“ stoppen und „{{next}}“ starten?",
+    "switchConfirm": "Stoppen und starten",
+    "alreadyRunning": "„{{title}}“ läuft bereits.",
+    "stopped": "„{{title}}“ gestoppt · {{duration}}",
+    "discarded": "Timer verworfen",
+    "checkedOff": "„{{title}}“ abgehakt",
+    "undo": "Rückgängig",
+    "undone": "Rückgängig gemacht"
+  },
   "history": {
     "empty": "Erledigte Aktivitäten erscheinen hier, nach Tagen gruppiert."
   },

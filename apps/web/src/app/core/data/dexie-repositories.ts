@@ -37,6 +37,11 @@ export class DexieExecutionRepository implements ExecutionRepository {
     return this.db.executions.filter(isLive).toArray();
   }
 
+  async get(id: string): Promise<Execution | undefined> {
+    const execution = await this.db.executions.get(id);
+    return execution && isLive(execution) ? execution : undefined;
+  }
+
   listByTask(taskId: string): Promise<Execution[]> {
     return this.db.executions.where('taskId').equals(taskId).filter(isLive).toArray();
   }

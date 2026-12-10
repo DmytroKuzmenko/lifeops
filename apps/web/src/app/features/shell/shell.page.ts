@@ -5,13 +5,23 @@ import { addIcons } from 'ionicons';
 import { homeOutline, listOutline, settingsOutline, timeOutline } from 'ionicons/icons';
 
 import { TAB_BAR_ID } from '../../core/ui/layout';
+import { TimerBarComponent } from './timer-bar.component';
 
-/** Bottom-tab application shell. The active-timer bar will live here (V0-SCOPE F5). */
+/** Bottom-tab application shell with the persistent timer bar above the tabs (V0-SCOPE F5). */
 @Component({
   selector: 'app-shell-page',
-  imports: [IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel, TranslocoDirective],
+  imports: [
+    IonTabs,
+    IonTabBar,
+    IonTabButton,
+    IonIcon,
+    IonLabel,
+    TranslocoDirective,
+    TimerBarComponent,
+  ],
   template: `
     <ion-tabs *transloco="let t">
+      <app-timer-bar slot="bottom" />
       <ion-tab-bar slot="bottom" [id]="tabBarId">
         <ion-tab-button tab="home" data-testid="tab-home">
           <ion-icon name="home-outline" aria-hidden="true" />

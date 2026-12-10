@@ -59,6 +59,28 @@
     "historyHint": "This task has history, so it can be archived but not deleted.",
     "saved": "Task saved"
   },
+  "timer": {
+    "start": "Start {{title}}",
+    "checkOff": "Check off {{title}}",
+    "running": "Running",
+    "paused": "Paused",
+    "pause": "Pause",
+    "resume": "Resume",
+    "stop": "Stop",
+    "more": "More actions",
+    "discard": "Discard",
+    "discardTitle": "Discard this timer?",
+    "discardMessage": "The time recorded for \"{{title}}\" will not be saved.",
+    "switchTitle": "Switch activity?",
+    "switchMessage": "Stop \"{{current}}\" and start \"{{next}}\"?",
+    "switchConfirm": "Stop and start",
+    "alreadyRunning": "\"{{title}}\" is already running.",
+    "stopped": "\"{{title}}\" stopped · {{duration}}",
+    "discarded": "Timer discarded",
+    "checkedOff": "\"{{title}}\" checked off",
+    "undo": "Undo",
+    "undone": "Undone"
+  },
   "history": {
     "empty": "Completed activities will appear here, grouped by day."
   },

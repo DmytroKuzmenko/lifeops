@@ -53,6 +53,8 @@ describe('DexieExecutionRepository', () => {
     expect((await repo.getOpen())?.id).toBe('open');
     expect((await repo.list()).map((e) => e.id).sort()).toEqual(['done', 'open']);
     expect((await repo.listByTask('t1')).map((e) => e.id)).toEqual(['done']);
+    expect((await repo.get('done'))?.id).toBe('done');
+    expect(await repo.get('discarded')).toBeUndefined();
   });
 
   it('knows whether a task has history', async () => {

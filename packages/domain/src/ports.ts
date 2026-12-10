@@ -17,6 +17,7 @@ export interface TaskRepository {
 
 export interface ExecutionRepository {
   list(): Promise<Execution[]>;
+  get(id: string): Promise<Execution | undefined>;
   listByTask(taskId: string): Promise<Execution[]>;
   /** The single running or paused execution, if any (D-019). */
   getOpen(): Promise<Execution | null>;

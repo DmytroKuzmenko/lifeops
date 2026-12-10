@@ -19,8 +19,18 @@ import {
 } from '@ionic/angular';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
-import { add, archiveOutline, checkmarkCircleOutline, star, timerOutline } from 'ionicons/icons';
+import {
+  add,
+  archiveOutline,
+  checkmarkCircleOutline,
+  checkmarkDone,
+  play,
+  star,
+  timerOutline,
+} from 'ionicons/icons';
 
+import { ActivityService } from '../../core/executions/activity.service';
+import { LaunchService } from '../../core/executions/launch.service';
 import { TaskCatalogService } from '../../core/tasks/task-catalog.service';
 
 @Component({
@@ -76,7 +86,7 @@ import { TaskCatalogService } from '../../core/tasks/task-catalog.service';
               @for (task of tasks(); track task.id) {
                 <ion-item
                   [routerLink]="['/tasks', task.id]"
-                  [detail]="true"
+                  [detail]="false"
                   data-testid="task-item"
                 >
                   <ion-icon
@@ -103,6 +113,23 @@ import { TaskCatalogService } from '../../core/tasks/task-catalog.service';
                   @if (task.defaultDurationSeconds) {
                     <ion-note slot="end">{{ task.defaultDurationSeconds / 60 }}′</ion-note>
                   }
+                  <ion-button
+                    slot="end"
+                    fill="clear"
+                    [color]="runningTaskId() === task.id ? 'success' : 'primary'"
+                    (click)="$event.stopPropagation(); $event.preventDefault(); launch.launch(task)"
+                    [attr.aria-label]="
+                      t(task.defaultMode === 'timer' ? 'timer.start' : 'timer.checkOff', {
+                        title: task.title,
+                      })
+                    "
+                    data-testid="launch-task"
+                  >
+                    <ion-icon
+                      slot="icon-only"
+                      [name]="task.defaultMode === 'timer' ? 'play' : 'checkmark-done'"
+                    />
+                  </ion-button>
                 </ion-item>
               }
             </ion-list>
@@ -131,10 +158,21 @@ import { TaskCatalogService } from '../../core/tasks/task-catalog.service';
 })
 export class TaskListPage {
   protected readonly catalog = inject(TaskCatalogService);
+  protected readonly launch = inject(LaunchService);
+  private readonly activity = inject(ActivityService);
+  protected readonly runningTaskId = computed(() => this.activity.open()?.taskId ?? null);
   protected readonly query = signal('');
   protected readonly tasks = computed(() => this.catalog.filter(this.query()));
 
   constructor() {
-    addIcons({ add, archiveOutline, checkmarkCircleOutline, star, timerOutline });
+    addIcons({
+      add,
+      archiveOutline,
+      checkmarkCircleOutline,
+      checkmarkDone,
+      play,
+      star,
+      timerOutline,
+    });
   }
 }

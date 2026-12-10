@@ -46,15 +46,15 @@ Projects, areas and time goals in the UI; recurrence and reminders; execution pa
 - [ ] If nothing matches, the user can create a task with the typed title in one tap.
 
 ### F4 — Check-off
-- [ ] Checking off creates a completed execution with no segments and `estimatedSeconds` copied from the task's default duration (or null).
-- [ ] A snackbar offers **Undo** for 5 seconds. Undo removes the execution.
+- [x] Checking off creates a completed execution with no segments and `estimatedSeconds` copied from the task's default duration (or null).
+- [x] A snackbar offers **Undo** for 5 seconds. Undo removes the execution.
 
 ### F5 — Timer
-- [ ] Start creates a running execution and shows the timer bar on every screen with elapsed time, pause/resume and stop.
-- [ ] Starting another task while an execution is open asks: "Stop *X* and start *Y*?". Confirming stops X and starts Y. Cancelling changes nothing.
-- [ ] Pause and resume create separate segments. Elapsed time excludes paused time.
-- [ ] A running timer survives an app reload, closing the tab and restarting the phone. Elapsed time is computed from stored timestamps.
-- [ ] An open execution can be discarded (with confirmation).
+- [x] Start creates a running execution and shows the timer bar on every screen with elapsed time, pause/resume and stop.
+- [x] Starting another task while an execution is open asks: "Stop *X* and start *Y*?". Confirming stops X and starts Y. Cancelling changes nothing.
+- [x] Pause and resume create separate segments. Elapsed time excludes paused time.
+- [x] A running timer survives an app reload, closing the tab and restarting the phone. Elapsed time is computed from stored timestamps.
+- [x] An open execution can be discarded (with confirmation).
 
 ### F6 — Manual entry and editing
 - [ ] A past execution can be added with task, date, start time and end time. It is saved with one `manual` segment.
@@ -109,5 +109,5 @@ Each step ends in a working, deployed state.
 6. **Home and search (F2, F3).**
 7. **History and manual entry (F6, F7).**
 8. **Settings, first run, demo data (F8, F9).**
-9. **PWA polish and non-functional checks (F10).** Install, offline, update flow, performance pass on the phone. Known item: Ionic 9's single entry point plus esbuild's reachability-based chunking pulls components used only by lazy pages into the initial bundle (~1.1 MB raw / ~230 KB gzip after step 4). Measure real cold start first; fix only if it misses the 1.5 s target.
+9. **PWA polish and non-functional checks (F10).**. Install, offline, update flow, performance pass on the phone. Known item: Ionic 9's single entry point plus esbuild's reachability-based chunking pulls components used only by lazy pages into the initial bundle (~1.1 MB raw / ~230 KB gzip after step 4). Measure real cold start first; fix only if it misses the 1.5 s target. Also: toasts and the floating add button share the bottom-right corner.
 10. **Release.** Custom domain, README, then a week of daily use on the owner's phone before planning v1.

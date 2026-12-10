@@ -1,16 +1,17 @@
-import { Injectable, inject } from '@angular/core';
+import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { ToastController } from '@ionic/angular';
 import { TranslocoService } from '@jsverse/transloco';
 
 import { DomainError } from '@lifeops/domain';
 
-import { TAB_BAR_ID } from './layout';
+import { toastAnchor } from './layout';
 
 /** Short, translated toasts for confirmations and errors. */
 @Injectable({ providedIn: 'root' })
 export class FeedbackService {
   private readonly toasts = inject(ToastController);
   private readonly transloco = inject(TranslocoService);
+  private readonly document = inject(DOCUMENT);
 
   info(key: string, params?: Record<string, unknown>): Promise<void> {
     return this.show(this.transloco.translate(key, params), 'dark');
@@ -31,7 +32,7 @@ export class FeedbackService {
       color,
       duration: 2500,
       position: 'bottom',
-      positionAnchor: TAB_BAR_ID,
+      positionAnchor: toastAnchor(this.document),
     });
     await toast.present();
   }
