@@ -26,10 +26,10 @@ Projects, areas and time goals in the UI; recurrence and reminders; execution pa
 ## Acceptance criteria
 
 ### F1 — Task catalog
-- [ ] A task can be created with only a title. The other fields default to: no aliases, mode `timer`, no default duration, not a favorite.
-- [ ] Title is required. Aliases are entered as chips.
-- [ ] A task with history can be archived but not deleted. A task without history can be deleted.
-- [ ] Archived tasks are listed in a separate "Archived" view and can be restored.
+- [x] A task can be created with only a title. The other fields default to: no aliases, mode `timer`, no default duration, not a favorite.
+- [x] Title is required. Aliases are entered as chips.
+- [x] A task with history can be archived but not deleted. A task without history can be deleted.
+- [x] Archived tasks are listed in a separate "Archived" view and can be restored.
 
 ### F2 — Home screen
 - [ ] Opening the app shows Favorites and Recent/frequent tiles. The keyboard does not open automatically.
@@ -109,5 +109,5 @@ Each step ends in a working, deployed state.
 6. **Home and search (F2, F3).**
 7. **History and manual entry (F6, F7).**
 8. **Settings, first run, demo data (F8, F9).**
-9. **PWA polish and non-functional checks (F10).** Install, offline, update flow, performance pass on the phone.
+9. **PWA polish and non-functional checks (F10).** Install, offline, update flow, performance pass on the phone. Known item: Ionic 9's single entry point plus esbuild's reachability-based chunking pulls components used only by lazy pages into the initial bundle (~1.1 MB raw / ~230 KB gzip after step 4). Measure real cold start first; fix only if it misses the 1.5 s target.
 10. **Release.** Custom domain, README, then a week of daily use on the owner's phone before planning v1.

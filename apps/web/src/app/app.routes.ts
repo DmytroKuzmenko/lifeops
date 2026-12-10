@@ -12,6 +12,23 @@ export const routes: Routes = [
         loadComponent: () => import('./features/home/home.page').then((m) => m.HomePage),
       },
       {
+        path: 'tasks',
+        loadComponent: () => import('./features/tasks/task-list.page').then((m) => m.TaskListPage),
+      },
+      {
+        path: 'tasks/archived',
+        loadComponent: () =>
+          import('./features/tasks/archived-tasks.page').then((m) => m.ArchivedTasksPage),
+      },
+      {
+        path: 'tasks/new',
+        loadComponent: () => import('./features/tasks/task-edit.page').then((m) => m.TaskEditPage),
+      },
+      {
+        path: 'tasks/:id',
+        loadComponent: () => import('./features/tasks/task-edit.page').then((m) => m.TaskEditPage),
+      },
+      {
         path: 'history',
         loadComponent: () => import('./features/history/history.page').then((m) => m.HistoryPage),
       },

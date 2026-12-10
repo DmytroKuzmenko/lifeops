@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import { DOMAIN_ERROR_CODES } from '@lifeops/domain';
+
 import de from '../../../../public/i18n/de.json';
 import en from '../../../../public/i18n/en.json';
 
@@ -27,5 +29,10 @@ describe('translations', () => {
       });
       expect(empty, `${name}.json`).toEqual([]);
     }
+  });
+
+  it('has a message for every domain error code', () => {
+    const keys = new Set(keysOf(en));
+    expect(DOMAIN_ERROR_CODES.filter((code) => !keys.has(`errors.${code}`))).toEqual([]);
   });
 });

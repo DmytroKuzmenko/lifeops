@@ -5,10 +5,59 @@
   "tabs": {
     "home": "Start",
     "history": "Verlauf",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "tasks": "Aufgaben"
+  },
+  "common": {
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "back": "Zurück"
   },
   "home": {
     "empty": "Hier erscheinen deine Favoriten und zuletzt genutzten Aufgaben."
+  },
+  "tasks": {
+    "title": "Aufgaben",
+    "search": "Aufgaben suchen",
+    "add": "Aufgabe hinzufügen",
+    "newTitle": "Neue Aufgabe",
+    "editTitle": "Aufgabe bearbeiten",
+    "empty": "Noch keine Aufgaben. Lege die Aktivitäten an, die du erfassen möchtest.",
+    "noMatches": "Keine Aufgabe passt zu deiner Suche.",
+    "archivedTitle": "Archiv",
+    "showArchived": "Archivierte Aufgaben",
+    "archivedEmpty": "Keine archivierten Aufgaben.",
+    "restore": "Wiederherstellen",
+    "restored": "Aufgabe wiederhergestellt",
+    "favorite": "Favorit",
+    "mode": {
+      "timer": "Timer",
+      "check": "Abhaken"
+    },
+    "form": {
+      "title": "Titel",
+      "titlePlaceholder": "z. B. Lesen",
+      "aliases": "Suchbegriffe",
+      "aliasesPlaceholder": "Suchbegriff hinzufügen",
+      "addAlias": "Suchbegriff hinzufügen",
+      "removeAlias": "Suchbegriff {{alias}} entfernen",
+      "aliasesHelp": "Weitere Wörter, mit denen diese Aufgabe gefunden wird.",
+      "defaultMode": "Ein Tipp auf diese Aufgabe",
+      "defaultModeHelp": "Langes Drücken bietet immer die anderen Optionen.",
+      "duration": "Standarddauer (Minuten)",
+      "durationHelp": "Wird als geschätzte Zeit gezählt, wenn ohne Timer abgehakt.",
+      "favorite": "Auf dem Startbildschirm zeigen",
+      "titleRequired": "Gib einen Titel ein.",
+      "durationInvalid": "Gib ganze Minuten ein, mindestens 1."
+    },
+    "archive": "Archivieren",
+    "archived": "Aufgabe archiviert",
+    "deleteConfirmTitle": "Aufgabe löschen?",
+    "deleteConfirmMessage": "„{{title}}“ hat keinen Verlauf und wird entfernt.",
+    "deleted": "Aufgabe gelöscht",
+    "historyHint": "Diese Aufgabe hat einen Verlauf und kann daher nur archiviert, nicht gelöscht werden.",
+    "saved": "Aufgabe gespeichert"
   },
   "history": {
     "empty": "Erledigte Aktivitäten erscheinen hier, nach Tagen gruppiert."
@@ -27,5 +76,31 @@
   "language": {
     "en": "English",
     "de": "Deutsch"
+  },
+  "errors": {
+    "unknown": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    "task": {
+      "titleRequired": "Gib einen Titel ein.",
+      "projectAndArea": "Eine Aufgabe gehört zu einem Projekt oder einem Bereich, nicht zu beiden.",
+      "invalidDuration": "Die Standarddauer muss eine ganze Zahl von Minuten sein.",
+      "hasHistory": "Diese Aufgabe hat einen Verlauf. Archiviere sie stattdessen.",
+      "archived": "Diese Aufgabe ist archiviert."
+    },
+    "execution": {
+      "alreadyOpen": "Es läuft bereits eine andere Aktivität.",
+      "invalidTransition": "Diese Aktion ist gerade nicht möglich."
+    },
+    "segment": {
+      "notFound": "Dieser Zeiteintrag existiert nicht mehr.",
+      "open": "Ein laufender Timer kann nicht bearbeitet werden.",
+      "endBeforeStart": "Das Ende muss nach dem Beginn liegen.",
+      "inFuture": "Das Ende darf nicht in der Zukunft liegen.",
+      "overlap": "Zeiteinträge einer Aktivität dürfen sich nicht überschneiden."
+    },
+    "import": {
+      "invalidFile": "Das ist keine LifeOps-Exportdatei.",
+      "unsupportedVersion": "Diese Datei stammt aus einer neueren LifeOps-Version.",
+      "invalidRecord": "Die Datei enthält ungültige Daten."
+    }
   }
 }

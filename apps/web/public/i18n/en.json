@@ -5,10 +5,59 @@
   "tabs": {
     "home": "Home",
     "history": "History",
-    "settings": "Settings"
+    "settings": "Settings",
+    "tasks": "Tasks"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "back": "Back"
   },
   "home": {
     "empty": "Your favorite and recent tasks will appear here."
+  },
+  "tasks": {
+    "title": "Tasks",
+    "search": "Search tasks",
+    "add": "Add task",
+    "newTitle": "New task",
+    "editTitle": "Edit task",
+    "empty": "No tasks yet. Add the activities you want to track.",
+    "noMatches": "No tasks match your search.",
+    "archivedTitle": "Archived",
+    "showArchived": "Archived tasks",
+    "archivedEmpty": "No archived tasks.",
+    "restore": "Restore",
+    "restored": "Task restored",
+    "favorite": "Favorite",
+    "mode": {
+      "timer": "Timer",
+      "check": "Check off"
+    },
+    "form": {
+      "title": "Title",
+      "titlePlaceholder": "e.g. Reading",
+      "aliases": "Search keywords",
+      "aliasesPlaceholder": "Add a keyword",
+      "addAlias": "Add keyword",
+      "removeAlias": "Remove keyword {{alias}}",
+      "aliasesHelp": "Extra words that should find this task.",
+      "defaultMode": "One tap on this task",
+      "defaultModeHelp": "Long press always offers the other options.",
+      "duration": "Default duration (minutes)",
+      "durationHelp": "Counted as estimated time when checked off without a timer.",
+      "favorite": "Show on the home screen",
+      "titleRequired": "Enter a title.",
+      "durationInvalid": "Enter a whole number of minutes, at least 1."
+    },
+    "archive": "Archive",
+    "archived": "Task archived",
+    "deleteConfirmTitle": "Delete task?",
+    "deleteConfirmMessage": "\"{{title}}\" has no history and will be removed.",
+    "deleted": "Task deleted",
+    "historyHint": "This task has history, so it can be archived but not deleted.",
+    "saved": "Task saved"
   },
   "history": {
     "empty": "Completed activities will appear here, grouped by day."
@@ -27,5 +76,31 @@
   "language": {
     "en": "English",
     "de": "Deutsch"
+  },
+  "errors": {
+    "unknown": "Something went wrong. Please try again.",
+    "task": {
+      "titleRequired": "Enter a title.",
+      "projectAndArea": "A task can belong to a project or an area, not both.",
+      "invalidDuration": "The default duration must be a whole number of minutes.",
+      "hasHistory": "This task has history. Archive it instead.",
+      "archived": "This task is archived."
+    },
+    "execution": {
+      "alreadyOpen": "Another activity is already running.",
+      "invalidTransition": "This action is not possible right now."
+    },
+    "segment": {
+      "notFound": "That time entry no longer exists.",
+      "open": "A running timer cannot be edited.",
+      "endBeforeStart": "The end must be after the start.",
+      "inFuture": "The end cannot be in the future.",
+      "overlap": "Time entries of one activity cannot overlap."
+    },
+    "import": {
+      "invalidFile": "This is not a LifeOps export file.",
+      "unsupportedVersion": "This file was created by a newer version of LifeOps.",
+      "invalidRecord": "The file contains invalid data."
+    }
   }
 }
