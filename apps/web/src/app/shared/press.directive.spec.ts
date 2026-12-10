@@ -6,11 +6,9 @@ import { PressDirective } from './press.directive';
 
 @Component({
   imports: [PressDirective],
-  template: `<button
-    appPress
-    (appTap)="taps = taps + 1"
-    (appLongPress)="longs = longs + 1"
-  ></button>`,
+  template: `<button appPress (appTap)="taps = taps + 1" (appLongPress)="longs = longs + 1">
+    Press
+  </button>`,
 })
 class HostComponent {
   taps = 0;
