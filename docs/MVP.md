@@ -1,6 +1,8 @@
 # MVP Scope — Working Draft
 
-This is a working hypothesis, not a final commitment. The product is still in discovery.
+This is a working hypothesis, not a final commitment.
+
+> **Update (2026-12-10):** the MVP is delivered in phases. The first slice is [v0](V0-SCOPE.md); the rest is planned in the [roadmap](ROADMAP.md).
 
 ## MVP goal
 

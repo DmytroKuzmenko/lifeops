@@ -6,7 +6,19 @@ The project starts as a tool for one primary user, but the data model and archit
 
 ## Current status
 
-This repository is currently in the product-discovery and requirements phase. The goal is to capture ideas, define the domain model, agree on product decisions, and only then move into implementation.
+Discovery for the first slice is complete. Implementation of **v0** (a local-only, installable PWA) is starting. See the [roadmap](docs/ROADMAP.md) and the [v0 scope](docs/V0-SCOPE.md).
+
+## Tech stack
+
+| Area | Choice |
+|---|---|
+| Client | Angular + Ionic, Progressive Web App (Capacitor later) |
+| Local storage | IndexedDB via Dexie.js, sync-ready model |
+| i18n | Transloco, English and German |
+| Tests | Vitest (domain, test-first), Playwright (mobile e2e) |
+| Delivery | GitHub Actions → Cloudflare Pages (`lifeops.kuzmenko.dev`) |
+| Backend (v1) | ASP.NET Core modular monolith, EF Core, PostgreSQL, .NET Aspire |
+| AI (v2) | Microsoft.Extensions.AI, Claude Haiku 5.5, Groq Whisper, MCP server, evals |
 
 ## Product principles
 
@@ -25,6 +37,9 @@ This repository is currently in the product-discovery and requirements phase. Th
 - [Product decisions](docs/DECISIONS.md)
 - [Idea backlog](docs/IDEAS.md)
 - [MVP scope](docs/MVP.md)
+- [Roadmap](docs/ROADMAP.md)
+- [v0 scope and acceptance criteria](docs/V0-SCOPE.md)
+- [Domain model](docs/DOMAIN-MODEL.md)
 
 ## Working name
 

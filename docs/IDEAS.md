@@ -13,6 +13,7 @@ This file contains ideas that are useful but not yet fully specified or accepted
 - Task aliases/keywords.
 
 Open question: should favorites be manually pinned, automatically suggested, or both?
+→ **Resolved (D-024):** both, in separate sections. Favorites are pinned manually; Recent/frequent is derived automatically.
 
 ## Recurring tasks
 
@@ -21,6 +22,8 @@ Open questions:
 - If a task is completed early, should next due date always move from the early completion date?
 - Should some tasks instead preserve an ideal cadence while only recording early completion?
 - Should recurrence support a grace window such as `due between day 12 and day 16`?
+
+→ **MVP answer (D-020):** the next due date always moves from the actual completion. Ideal cadence and grace windows are deferred; the model reserves `recurrence.mode` for them.
 
 ## Time tracking
 
@@ -156,6 +159,8 @@ Open question: keep this in LifeOps or extract into its own focused app?
 - Desktop client if a real use case appears.
 
 ## Architecture questions to decide later
+
+→ **Resolved on 2026-12-10** for v0–v2 in D-015 – D-033 (client stack, local-first storage, backend, auth, notifications path, search, hosting). Parameter storage is sketched in [DOMAIN-MODEL.md](DOMAIN-MODEL.md) and will be finalized in v1.
 
 - Native vs cross-platform mobile stack.
 - Local-first vs server-first synchronization model.
