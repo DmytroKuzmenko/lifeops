@@ -4,6 +4,7 @@ import {
   DomainError,
   type Snapshot,
   createExport,
+  emptySnapshot,
   mergeSnapshots,
   parseExport,
 } from '@lifeops/domain';
@@ -48,14 +49,12 @@ export class BackupService {
       return 'shared';
     }
     const url = URL.createObjectURL(file);
-    try {
-      const link = this.document.createElement('a');
-      link.href = url;
-      link.download = fileName;
-      link.click();
-    } finally {
-      URL.revokeObjectURL(url);
-    }
+    const link = this.document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    link.click();
+    // Revoking right away can cancel the download in some browsers.
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
     return 'downloaded';
   }
 
@@ -68,6 +67,12 @@ export class BackupService {
       throw new DomainError('import.invalidFile', 'The file is not valid JSON.');
     }
     return parseExport(raw);
+  }
+
+  /** Deletes all records but keeps the device settings (language, onboarding). */
+  async eraseAll(): Promise<void> {
+    const { settings } = await this.store.read();
+    await this.store.replace({ ...emptySnapshot(), settings });
   }
 
   async importSnapshot(snapshot: Snapshot, mode: ImportMode): Promise<void> {

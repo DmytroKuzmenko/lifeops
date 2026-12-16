@@ -2,6 +2,14 @@
   "app": {
     "name": "LifeOps"
   },
+  "welcome": {
+    "title": "Willkommen bei LifeOps",
+    "text": "Erfasse mit einem Tipp, was du tust: Timer, Abhaken und ehrliche Zeiteinträge, alles auf diesem Gerät gespeichert.",
+    "empty": "Leer starten",
+    "emptyHint": "Eigene Aufgaben anlegen.",
+    "demo": "Demodaten laden",
+    "demoHint": "Zwei Wochen Beispielaktivitäten zum Ausprobieren. Du kannst sie später in den Einstellungen entfernen."
+  },
   "tabs": {
     "home": "Start",
     "history": "Verlauf",
@@ -151,7 +159,29 @@
       "persisted": "Dauerhaft",
       "best-effort": "Nicht garantiert",
       "unsupported": "Nicht unterstützt"
-    }
+    },
+    "export": "Daten exportieren",
+    "exportHint": "Alle Daten als JSON-Datei speichern.",
+    "exported": "Export erstellt",
+    "import": "Daten importieren",
+    "importHint": "Eine LifeOps-Exportdatei wiederherstellen oder zusammenführen.",
+    "importTitle": "Daten importieren",
+    "importMessage": "Auf diesem Gerät sind bereits Daten. Durch die Datei ersetzen oder beides zusammenführen (neuere Änderungen gewinnen)?",
+    "merge": "Zusammenführen",
+    "replace": "Ersetzen",
+    "imported": "{{tasks}} Aufgaben und {{entries}} Einträge importiert",
+    "demoLoad": "Demodaten laden",
+    "demoLoaded": "Demodaten geladen",
+    "demoRemove": "Demodaten entfernen",
+    "demoRemoveTitle": "Demodaten entfernen?",
+    "demoRemoveMessage": "Alle Demo-Aufgaben und ihr Verlauf werden entfernt. Deine eigenen Daten bleiben.",
+    "demoRemoved": "Demodaten entfernt",
+    "erase": "Alle Daten löschen",
+    "eraseHint": "Löscht alle Aufgaben und den Verlauf auf diesem Gerät.",
+    "eraseTitle": "Alle Daten löschen?",
+    "eraseMessage": "Alle Aufgaben und der Verlauf auf diesem Gerät werden gelöscht. Exportiere vorher, wenn du eine Sicherung willst.",
+    "eraseConfirm": "Löschen",
+    "erased": "Alle Daten gelöscht"
   },
   "language": {
     "en": "English",

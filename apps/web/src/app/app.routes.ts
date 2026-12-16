@@ -1,11 +1,17 @@
 import { Routes } from '@angular/router';
 
+import { onboardingGuard } from './core/settings/onboarding.guard';
 import { ShellPage } from './features/shell/shell.page';
 
 export const routes: Routes = [
   {
+    path: 'welcome',
+    loadComponent: () => import('./features/welcome/welcome.page').then((m) => m.WelcomePage),
+  },
+  {
     path: '',
     component: ShellPage,
+    canActivate: [onboardingGuard],
     children: [
       {
         path: 'home',

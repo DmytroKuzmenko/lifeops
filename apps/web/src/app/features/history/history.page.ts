@@ -110,6 +110,7 @@ const PAGE_DAYS = 7;
                 }
               </ion-list>
             }
+            <div class="fab-spacer"></div>
             <ion-infinite-scroll (ionInfinite)="more($event)" [disabled]="limit() >= days().length">
               <ion-infinite-scroll-content />
             </ion-infinite-scroll>
@@ -137,6 +138,10 @@ const PAGE_DAYS = 7;
       flex-direction: column;
       align-items: flex-end;
       gap: 4px;
+    }
+    /* Keeps the last entry clear of the floating add button. */
+    .fab-spacer {
+      height: 88px;
     }
     .duration {
       font-variant-numeric: tabular-nums;

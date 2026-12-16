@@ -210,6 +210,10 @@ Soft-deleted records are included. Import into a non-empty database asks whether
 
 Import validates every record and fails with the path of the first invalid field (e.g. `tasks[3].title`); files from a newer export version are refused.
 
+Demo data (first run or Settings) uses ids starting with `demo-`, so it can be removed later without touching the user's own records; removal also drops user entries recorded on demo tasks. "Erase all data" deletes every record but keeps the device settings.
+
+First run: until `Settings.onboardingCompleted` is true, a user without data sees the welcome page (start empty or load demo data). Users who already have data are never sent there.
+
 On the device, data lives in IndexedDB (Dexie) behind the repository ports in `packages/domain/src/ports.ts`. Ids are UUIDv7. The UI language is stored in `Settings.locale` once the user chooses one; until then it follows the browser.
 
 ## Future entities (outline only)

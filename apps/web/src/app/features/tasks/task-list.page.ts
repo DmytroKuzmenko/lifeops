@@ -131,6 +131,8 @@ import { TaskCatalogService } from '../../core/tasks/task-catalog.service';
                 </ion-item>
               }
             </ion-list>
+            <!-- Keeps the last task clear of the floating add button. -->
+            <div style="height: 88px"></div>
           } @else {
             <ion-text color="medium">
               <p class="ion-padding" data-testid="task-list-empty">

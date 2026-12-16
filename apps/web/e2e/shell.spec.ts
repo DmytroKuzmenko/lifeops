@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 test.describe('app shell', () => {
   test('opens on Home and navigates between tabs', async ({ page }) => {

@@ -1,4 +1,4 @@
-import { type Page, expect, test } from '@playwright/test';
+import { type Page, expect, test } from './fixtures';
 
 // Europe/Berlin (see playwright.config.ts): 12:00 local on 10 Dec 2026.
 const NOW = new Date('2026-12-10T12:00:00+01:00');

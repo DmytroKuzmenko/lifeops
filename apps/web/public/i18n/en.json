@@ -2,6 +2,14 @@
   "app": {
     "name": "LifeOps"
   },
+  "welcome": {
+    "title": "Welcome to LifeOps",
+    "text": "Track what you do with one tap: timers, check-offs and honest time records, all stored on this device.",
+    "empty": "Start empty",
+    "emptyHint": "Add your own tasks.",
+    "demo": "Load demo data",
+    "demoHint": "Two weeks of sample activities to explore. You can remove them later in Settings."
+  },
   "tabs": {
     "home": "Home",
     "history": "History",
@@ -151,7 +159,29 @@
       "persisted": "Persistent",
       "best-effort": "Not guaranteed",
       "unsupported": "Not supported"
-    }
+    },
+    "export": "Export data",
+    "exportHint": "Save all data as a JSON file.",
+    "exported": "Export created",
+    "import": "Import data",
+    "importHint": "Restore or merge a LifeOps export file.",
+    "importTitle": "Import data",
+    "importMessage": "You already have data on this device. Replace it with the file, or merge both (newer changes win)?",
+    "merge": "Merge",
+    "replace": "Replace",
+    "imported": "Imported {{tasks}} tasks and {{entries}} entries",
+    "demoLoad": "Load demo data",
+    "demoLoaded": "Demo data loaded",
+    "demoRemove": "Remove demo data",
+    "demoRemoveTitle": "Remove demo data?",
+    "demoRemoveMessage": "All demo tasks and their history will be removed. Your own data stays.",
+    "demoRemoved": "Demo data removed",
+    "erase": "Erase all data",
+    "eraseHint": "Deletes all tasks and history on this device.",
+    "eraseTitle": "Erase all data?",
+    "eraseMessage": "All tasks and history on this device will be deleted. Export first if you want a backup.",
+    "eraseConfirm": "Erase",
+    "erased": "All data erased"
   },
   "language": {
     "en": "English",

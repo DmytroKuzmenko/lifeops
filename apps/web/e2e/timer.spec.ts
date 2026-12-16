@@ -1,4 +1,4 @@
-import { type Page, expect, test } from '@playwright/test';
+import { type Page, expect, test } from './fixtures';
 
 async function createTask(page: Page, title: string, mode: 'timer' | 'check' = 'timer') {
   await page.getByTestId('add-task').click();

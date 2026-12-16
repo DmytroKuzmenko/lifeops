@@ -70,14 +70,14 @@ Projects, areas and time goals in the UI; recurrence and reminders; execution pa
 - [x] Segments that cross midnight are attributed to each day correctly (unit-tested).
 
 ### F8 — Settings and data
-- [ ] Language switches between English and German instantly, and the choice persists. All UI strings exist in both languages.
-- [ ] Export downloads/shares a JSON file in the format from DOMAIN-MODEL.md.
-- [ ] Import validates the file, then asks to replace or merge. A round trip of export → reset → import restores identical data (e2e test).
-- [ ] Demo data can be loaded or removed from settings.
+- [x] Language switches between English and German instantly, and the choice persists. All UI strings exist in both languages.
+- [x] Export downloads/shares a JSON file in the format from DOMAIN-MODEL.md.
+- [x] Import validates the file, then asks to replace or merge. A round trip of export → reset → import restores identical data (e2e test).
+- [x] Demo data can be loaded or removed from settings.
 
 ### F9 — First run
-- [ ] On first launch the user chooses **Start empty** or **Load demo data**.
-- [ ] Demo data contains about 15 tasks and two weeks of plausible history covering all sources, with dates generated relative to today.
+- [x] On first launch the user chooses **Start empty** or **Load demo data**.
+- [x] Demo data contains about 15 tasks and two weeks of plausible history covering all sources, with dates generated relative to today.
 
 ### F10 — PWA
 - [ ] The app is installable on Android Chrome and launches standalone.
