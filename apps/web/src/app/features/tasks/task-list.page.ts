@@ -63,7 +63,7 @@ import { TaskCatalogService } from '../../core/tasks/task-catalog.service';
               [attr.aria-label]="t('tasks.showArchived')"
               data-testid="show-archived"
             >
-              <ion-icon slot="icon-only" name="archive-outline" />
+              <ion-icon aria-hidden="true" slot="icon-only" name="archive-outline" />
             </ion-button>
           </ion-buttons>
         </ion-toolbar>
@@ -124,6 +124,7 @@ import { TaskCatalogService } from '../../core/tasks/task-catalog.service';
                     data-testid="launch-task"
                   >
                     <ion-icon
+                      aria-hidden="true"
                       slot="icon-only"
                       [name]="task.defaultMode === 'timer' ? 'play' : 'checkmark-done'"
                     />
@@ -148,7 +149,7 @@ import { TaskCatalogService } from '../../core/tasks/task-catalog.service';
             [attr.aria-label]="t('tasks.add')"
             data-testid="add-task"
           >
-            <ion-icon name="add" />
+            <ion-icon aria-hidden="true" name="add" />
           </ion-fab-button>
         </ion-fab>
       </ion-content>

@@ -10,7 +10,10 @@ import { ActivityService } from '../../core/executions/activity.service';
 import { LaunchService } from '../../core/executions/launch.service';
 import { PressDirective } from '../../shared/press.directive';
 
-/** One-tap launch tile: tap runs the default mode, long press offers alternatives (D-024). */
+/**
+ * One-tap launch tile: tap runs the default mode, long press offers alternatives (D-024).
+ * The accessible name is the visible text (title and state), so voice control matches it.
+ */
 @Component({
   selector: 'app-task-tile',
   imports: [IonIcon, TranslocoDirective, PressDirective],
@@ -23,11 +26,6 @@ import { PressDirective } from '../../shared/press.directive';
       appPress
       (appTap)="launch.launch(task())"
       (appLongPress)="launch.chooseAction(task())"
-      [attr.aria-label]="
-        t(task().defaultMode === 'timer' ? 'timer.start' : 'timer.checkOff', {
-          title: task().title,
-        })
-      "
       data-testid="task-tile"
     >
       <ion-icon
@@ -53,7 +51,7 @@ import { PressDirective } from '../../shared/press.directive';
       justify-content: space-between;
       gap: 8px;
       padding: 12px;
-      border: 1px solid var(--ion-color-step-150, #ddd);
+      border: 1px solid var(--ion-background-color-step-150, #d9d9d9);
       border-radius: 14px;
       background: var(--ion-item-background, var(--ion-background-color, #fff));
       color: var(--ion-text-color, #000);
@@ -66,7 +64,7 @@ import { PressDirective } from '../../shared/press.directive';
       touch-action: manipulation;
     }
     .tile:active {
-      background: var(--ion-color-step-100, #eee);
+      background: var(--ion-background-color-step-100, #e6e6e6);
     }
     .tile:focus-visible {
       outline: 2px solid var(--ion-color-primary);

@@ -72,43 +72,45 @@ const PAGE_DAYS = 7;
         @if (history.loaded()) {
           @if (visibleDays().length) {
             @for (day of visibleDays(); track day.date) {
-              <ion-list data-testid="history-day">
+              <section data-testid="history-day">
                 <ion-list-header>
                   <ion-label>
                     <h2 data-testid="day-label">{{ dayLabel(day.date, t) }}</h2>
                     <p data-testid="day-total">{{ totalLine(day.date, t) }}</p>
                   </ion-label>
                 </ion-list-header>
-                @for (execution of day.executions; track execution.id) {
-                  <ion-item
-                    [routerLink]="['/history', execution.id]"
-                    [detail]="false"
-                    data-testid="history-entry"
-                  >
-                    <ion-label>
-                      <h3>{{ title(execution) }}</h3>
-                      <p data-testid="entry-time">{{ timeLine(execution, t) }}</p>
-                    </ion-label>
-                    <div slot="end" class="end">
-                      <span class="duration" data-testid="entry-duration">{{
-                        duration(execution)
-                      }}</span>
-                      <span class="badges">
-                        @if (execution.status !== 'completed') {
-                          <ion-badge color="success">{{
-                            t('history.' + execution.status)
-                          }}</ion-badge>
-                        }
-                        @for (source of sourcesOf(execution); track source) {
-                          <ion-badge [color]="colors[source]" data-testid="entry-source">
-                            {{ t('history.source.' + source) }}
-                          </ion-badge>
-                        }
-                      </span>
-                    </div>
-                  </ion-item>
-                }
-              </ion-list>
+                <ion-list>
+                  @for (execution of day.executions; track execution.id) {
+                    <ion-item
+                      [routerLink]="['/history', execution.id]"
+                      [detail]="false"
+                      data-testid="history-entry"
+                    >
+                      <ion-label>
+                        <h3>{{ title(execution) }}</h3>
+                        <p data-testid="entry-time">{{ timeLine(execution, t) }}</p>
+                      </ion-label>
+                      <div slot="end" class="end">
+                        <span class="duration" data-testid="entry-duration">{{
+                          duration(execution)
+                        }}</span>
+                        <span class="badges">
+                          @if (execution.status !== 'completed') {
+                            <ion-badge color="success">{{
+                              t('history.' + execution.status)
+                            }}</ion-badge>
+                          }
+                          @for (source of sourcesOf(execution); track source) {
+                            <ion-badge [color]="colors[source]" data-testid="entry-source">
+                              {{ t('history.source.' + source) }}
+                            </ion-badge>
+                          }
+                        </span>
+                      </div>
+                    </ion-item>
+                  }
+                </ion-list>
+              </section>
             }
             <div class="fab-spacer"></div>
             <ion-infinite-scroll (ionInfinite)="more($event)" [disabled]="limit() >= days().length">
@@ -126,7 +128,7 @@ const PAGE_DAYS = 7;
             [attr.aria-label]="t('history.add')"
             data-testid="add-entry"
           >
-            <ion-icon name="add" />
+            <ion-icon aria-hidden="true" name="add" />
           </ion-fab-button>
         </ion-fab>
       </ion-content>

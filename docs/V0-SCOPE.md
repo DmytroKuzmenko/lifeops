@@ -80,15 +80,15 @@ Projects, areas and time goals in the UI; recurrence and reminders; execution pa
 - [x] Demo data contains about 15 tasks and two weeks of plausible history covering all sources, with dates generated relative to today.
 
 ### F10 — PWA
-- [ ] The app is installable on Android Chrome and launches standalone.
-- [ ] After the first load, every v0 feature works offline.
-- [ ] A new deployment is detected on the next launch and the user is offered a reload. Data is preserved.
-- [ ] `navigator.storage.persist()` is requested and the result is visible in settings.
+- [ ] The app is installable on Android Chrome and launches standalone. *(Manifest, icons and service worker verified by the `pwa` e2e project; confirm installation on the phone.)*
+- [x] After the first load, every v0 feature works offline.
+- [x] A new deployment is detected on the next launch and the user is offered a reload. Data is preserved.
+- [x] `navigator.storage.persist()` is requested and the result is visible in settings.
 
 ### Non-functional
-- [ ] Cold start to interactive home screen under 1.5 s from cache on a mid-range Android phone (reference: OnePlus Nord 2).
-- [ ] Usable one-handed: primary actions are in the lower part of the screen, touch targets ≥ 44 px.
-- [ ] Accessible labels on icon-only buttons. Contrast meets WCAG AA in light and dark themes.
+- [ ] Cold start to interactive home screen under 1.5 s from cache on a mid-range Android phone (reference: OnePlus Nord 2). *(Emulated: ~0.35 s at 4× and ~0.5 s at 6× CPU throttling, `scripts/measure-startup.mjs`; confirm on the phone.)*
+- [x] Usable one-handed: primary actions are in the lower part of the screen, touch targets ≥ 44 px.
+- [x] Accessible labels on icon-only buttons. Contrast meets WCAG AA in light and dark themes. *(axe-core e2e audit of every screen in both themes, plus a 44 px target check.)*
 
 ## Definition of done
 
@@ -109,5 +109,5 @@ Each step ends in a working, deployed state.
 6. **Home and search (F2, F3).**
 7. **History and manual entry (F6, F7).**
 8. **Settings, first run, demo data (F8, F9).**
-9. **PWA polish and non-functional checks (F10).** Install, offline, update flow, performance pass on the phone. Ionic 9's single entry point combined with esbuild's reachability-based chunking pulled lazy-page components into the initial bundle (1.32 MB raw by step 7); importing from per-component entry points (`@ionic/angular/ion-button`, …, enforced by ESLint) brought it to ~0.93 MB raw / ~215 KB gzip. Still measure the real cold start on the phone. Also: toasts and the floating add button share the bottom-right corner.
+9. **PWA polish and non-functional checks (F10).** Install, offline, update flow, performance pass on the phone. Ionic 9's single entry point combined with esbuild's reachability-based chunking pulled lazy-page components into the initial bundle (1.32 MB raw by step 7); importing from per-component entry points (`@ionic/angular/ion-button`, …, enforced by ESLint) brought it to ~0.93 MB raw / ~215 KB gzip. Still measure the real cold start on the phone.
 10. **Release.** Custom domain, README, then a week of daily use on the owner's phone before planning v1.

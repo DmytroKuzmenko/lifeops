@@ -13,6 +13,7 @@ import { IonBadge } from '@ionic/angular/ion-badge';
 import { IonButton } from '@ionic/angular/ion-button';
 import { IonButtons } from '@ionic/angular/ion-buttons';
 import { IonContent } from '@ionic/angular/ion-content';
+import { IonFooter } from '@ionic/angular/ion-footer';
 import { IonHeader } from '@ionic/angular/ion-header';
 import { IonInput } from '@ionic/angular/ion-input';
 import { IonItem } from '@ionic/angular/ion-item';
@@ -65,6 +66,7 @@ interface SegmentDraft {
     IonBackButton,
     IonButton,
     IonContent,
+    IonFooter,
     IonList,
     IonListHeader,
     IonItem,
@@ -207,6 +209,20 @@ interface SegmentDraft {
           </div>
         }
       </ion-content>
+      @if (editable()) {
+        <ion-footer>
+          <ion-toolbar>
+            <ion-button
+              expand="block"
+              class="ion-margin-horizontal"
+              (click)="save()"
+              data-testid="save-entry-bottom"
+            >
+              {{ t('common.save') }}
+            </ion-button>
+          </ion-toolbar>
+        </ion-footer>
+      }
     </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

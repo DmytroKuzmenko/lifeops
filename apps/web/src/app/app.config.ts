@@ -15,6 +15,7 @@ import { routes } from './app.routes';
 import { FALLBACK_LANGUAGE, SUPPORTED_LANGUAGES } from './core/i18n/language';
 import { StoragePersistenceService } from './core/data/storage-persistence.service';
 import { LanguageService } from './core/i18n/language.service';
+import { AppUpdateService } from './core/pwa/app-update.service';
 import { TranslocoHttpLoader } from './core/i18n/transloco-http-loader';
 
 export const appConfig: ApplicationConfig = {
@@ -39,6 +40,7 @@ export const appConfig: ApplicationConfig = {
       // Fire and forget: the answer only feeds the settings screen.
       void inject(StoragePersistenceService).request();
     }),
+    provideAppInitializer(() => inject(AppUpdateService).start()),
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),
       registrationStrategy: 'registerWhenStable:30000',

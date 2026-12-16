@@ -1,6 +1,8 @@
 {
   "app": {
-    "name": "LifeOps"
+    "name": "LifeOps",
+    "updateReady": "A new version of LifeOps is ready.",
+    "reload": "Reload"
   },
   "welcome": {
     "title": "Welcome to LifeOps",

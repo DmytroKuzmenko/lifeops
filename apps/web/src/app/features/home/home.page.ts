@@ -45,7 +45,7 @@ import { TaskTileComponent } from './task-tile.component';
                 <p>{{ t('home.emptyText') }}</p>
               </ion-text>
               <ion-button routerLink="/tasks/new" data-testid="create-first-task">
-                <ion-icon slot="start" name="add" />
+                <ion-icon aria-hidden="true" slot="start" name="add" />
                 {{ t('home.createFirst') }}
               </ion-button>
             </div>
@@ -101,8 +101,8 @@ import { TaskTileComponent } from './task-tile.component';
       padding: 12px 16px;
       border: none;
       border-radius: 12px;
-      background: var(--ion-color-step-50, #f2f2f2);
-      color: var(--ion-color-medium);
+      background: var(--ion-background-color-step-50, #f2f2f2);
+      color: var(--ion-text-color-step-400, #666666);
       font: inherit;
       font-size: 1rem;
       cursor: pointer;

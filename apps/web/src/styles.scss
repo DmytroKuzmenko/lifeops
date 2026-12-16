@@ -18,3 +18,37 @@
   --ion-color-primary-shade: #3450c1;
   --ion-color-primary-tint: #4f6bdf;
 }
+
+/* Dark mode: a lighter primary keeps text and icons above WCAG AA contrast on dark surfaces. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-color-primary: #8aa0ff;
+    --ion-color-primary-rgb: 138, 160, 255;
+    --ion-color-primary-contrast: #000000;
+    --ion-color-primary-contrast-rgb: 0, 0, 0;
+    --ion-color-primary-shade: #798de0;
+    --ion-color-primary-tint: #96aaff;
+  }
+}
+
+/* Touch targets of at least 44 × 44 px (V0-SCOPE, non-functional). */
+/* The input inherits its min-height from this container. */
+ion-searchbar .searchbar-input-container {
+  min-height: 44px;
+}
+ion-searchbar .searchbar-clear-button {
+  min-width: 44px;
+  min-height: 44px;
+}
+/* Ionic sizes toolbar and in-item buttons below 44 px; keep full-size touch targets. */
+ion-button,
+ion-back-button {
+  min-height: 44px;
+}
+ion-button.button-has-icon-only {
+  min-width: 44px;
+}
+/* Toolbar buttons get a fixed 32 px height from Ionic's slotted styles. */
+ion-toolbar ion-buttons ion-button {
+  min-height: 44px !important;
+}

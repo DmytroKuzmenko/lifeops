@@ -22,6 +22,14 @@ test.describe('task catalog', () => {
     await expect(items(page).first()).toContainText('Reading');
   });
 
+  test('saves with the bottom button, within thumb reach', async ({ page }) => {
+    await page.getByTestId('add-task').click();
+    await page.getByTestId('task-title').locator('input').fill('Walk');
+    await page.getByTestId('save-task-bottom').click();
+    await expect(page).toHaveURL(/\/tasks$/);
+    await expect(items(page).first()).toContainText('Walk');
+  });
+
   test('requires a title', async ({ page }) => {
     await page.getByTestId('add-task').click();
     await page.getByTestId('save-task').click();

@@ -33,7 +33,7 @@ import { FeedbackService } from '../../core/ui/feedback.service';
             [disabled]="busy()"
             data-testid="welcome-empty"
           >
-            <ion-icon slot="start" name="add" />
+            <ion-icon aria-hidden="true" slot="start" name="add" />
             {{ t('welcome.empty') }}
           </ion-button>
           <ion-text color="medium"
@@ -52,7 +52,7 @@ import { FeedbackService } from '../../core/ui/feedback.service';
             @if (busy()) {
               <ion-spinner slot="start" name="crescent" />
             } @else {
-              <ion-icon slot="start" name="sparkles-outline" />
+              <ion-icon aria-hidden="true" slot="start" name="sparkles-outline" />
             }
             {{ t('welcome.demo') }}
           </ion-button>

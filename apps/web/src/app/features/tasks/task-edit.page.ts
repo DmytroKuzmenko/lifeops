@@ -21,6 +21,7 @@ import { IonButton } from '@ionic/angular/ion-button';
 import { IonButtons } from '@ionic/angular/ion-buttons';
 import { IonChip } from '@ionic/angular/ion-chip';
 import { IonContent } from '@ionic/angular/ion-content';
+import { IonFooter } from '@ionic/angular/ion-footer';
 import { IonHeader } from '@ionic/angular/ion-header';
 import { IonIcon } from '@ionic/angular/ion-icon';
 import { IonInput } from '@ionic/angular/ion-input';
@@ -66,6 +67,7 @@ function wholeMinutes(control: AbstractControl<number | string | null>): Validat
     IonBackButton,
     IonButton,
     IonContent,
+    IonFooter,
     IonList,
     IonItem,
     IonInput,
@@ -129,7 +131,7 @@ function wholeMinutes(control: AbstractControl<number | string | null>): Validat
                 (click)="addAlias()"
                 [attr.aria-label]="t('tasks.form.addAlias')"
               >
-                <ion-icon slot="icon-only" name="add" />
+                <ion-icon aria-hidden="true" slot="icon-only" name="add" />
               </ion-button>
             </ion-item>
             @if (aliases().length) {
@@ -232,6 +234,18 @@ function wholeMinutes(control: AbstractControl<number | string | null>): Validat
           </div>
         }
       </ion-content>
+      <ion-footer>
+        <ion-toolbar>
+          <ion-button
+            expand="block"
+            class="ion-margin-horizontal"
+            (click)="save()"
+            data-testid="save-task-bottom"
+          >
+            {{ t('common.save') }}
+          </ion-button>
+        </ion-toolbar>
+      </ion-footer>
     </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

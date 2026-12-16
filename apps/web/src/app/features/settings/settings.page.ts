@@ -54,24 +54,22 @@ import { FeedbackService } from '../../core/ui/feedback.service';
         </ion-toolbar>
       </ion-header>
       <ion-content>
-        <ion-list>
-          <ion-list-header>{{ t('settings.language') }}</ion-list-header>
-          <ion-radio-group
-            [value]="languages.language()"
-            (ionChange)="onLanguageChange($event.detail.value)"
-          >
-            @for (language of supportedLanguages; track language) {
-              <ion-item>
-                <ion-radio [value]="language" [attr.data-testid]="'language-' + language">
-                  {{ t('language.' + language) }}
-                </ion-radio>
-              </ion-item>
-            }
-          </ion-radio-group>
-        </ion-list>
+        <ion-list-header>{{ t('settings.language') }}</ion-list-header>
+        <ion-radio-group
+          [value]="languages.language()"
+          (ionChange)="onLanguageChange($event.detail.value)"
+        >
+          @for (language of supportedLanguages; track language) {
+            <ion-item>
+              <ion-radio [value]="language" [attr.data-testid]="'language-' + language">
+                {{ t('language.' + language) }}
+              </ion-radio>
+            </ion-item>
+          }
+        </ion-radio-group>
 
+        <ion-list-header>{{ t('settings.data') }}</ion-list-header>
         <ion-list>
-          <ion-list-header>{{ t('settings.data') }}</ion-list-header>
           <ion-item>
             <ion-label>{{ t('settings.storage') }}</ion-label>
             <ion-note slot="end" data-testid="storage-state">
@@ -97,14 +95,6 @@ import { FeedbackService } from '../../core/ui/feedback.service';
               <p>{{ t('settings.importHint') }}</p>
             </ion-label>
           </ion-item>
-          <input
-            #fileInput
-            type="file"
-            accept="application/json,.json"
-            hidden
-            (change)="importFile($event)"
-            data-testid="import-file"
-          />
           @if (demo.hasDemo()) {
             <ion-item button [disabled]="busy()" (click)="removeDemo()" data-testid="demo-remove">
               <ion-icon slot="start" name="sparkles-outline" aria-hidden="true" />
@@ -124,6 +114,14 @@ import { FeedbackService } from '../../core/ui/feedback.service';
             </ion-label>
           </ion-item>
         </ion-list>
+        <input
+          #fileInput
+          type="file"
+          accept="application/json,.json"
+          hidden
+          (change)="importFile($event)"
+          data-testid="import-file"
+        />
       </ion-content>
     </ng-container>
   `,

@@ -48,7 +48,7 @@ import { TIMER_BAR_ID } from '../../core/ui/layout';
           [attr.aria-label]="t('timer.discard')"
           data-testid="timer-discard"
         >
-          <ion-icon slot="icon-only" name="close-circle-outline" />
+          <ion-icon aria-hidden="true" slot="icon-only" name="close-circle-outline" />
         </ion-button>
         @if (execution.status === 'running') {
           <ion-button
@@ -57,7 +57,7 @@ import { TIMER_BAR_ID } from '../../core/ui/layout';
             [attr.aria-label]="t('timer.pause')"
             data-testid="timer-pause"
           >
-            <ion-icon slot="icon-only" name="pause" />
+            <ion-icon aria-hidden="true" slot="icon-only" name="pause" />
           </ion-button>
         } @else {
           <ion-button
@@ -66,7 +66,7 @@ import { TIMER_BAR_ID } from '../../core/ui/layout';
             [attr.aria-label]="t('timer.resume')"
             data-testid="timer-resume"
           >
-            <ion-icon slot="icon-only" name="play" />
+            <ion-icon aria-hidden="true" slot="icon-only" name="play" />
           </ion-button>
         }
         <ion-button
@@ -76,7 +76,7 @@ import { TIMER_BAR_ID } from '../../core/ui/layout';
           [attr.aria-label]="t('timer.stop')"
           data-testid="timer-stop"
         >
-          <ion-icon slot="icon-only" name="stop" />
+          <ion-icon aria-hidden="true" slot="icon-only" name="stop" />
         </ion-button>
       </div>
     }

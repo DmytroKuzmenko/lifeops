@@ -104,7 +104,7 @@ import { PressDirective } from '../../shared/press.directive';
               <p>{{ t('search.noMatches', { query: trimmed() }) }}</p>
             </ion-text>
             <ion-button (click)="create()" data-testid="search-create">
-              <ion-icon slot="start" name="add" />
+              <ion-icon aria-hidden="true" slot="start" name="add" />
               {{ t('search.create', { query: trimmed() }) }}
             </ion-button>
           </div>
