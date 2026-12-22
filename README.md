@@ -1,34 +1,77 @@
 # LifeOps
 
-LifeOps is a personal, mobile-first life management system for tasks, time, habits, measurements, routines, projects, inventory, and personal analytics.
+[![ci](https://github.com/DmytroKuzmenko/lifeops/actions/workflows/ci.yml/badge.svg)](https://github.com/DmytroKuzmenko/lifeops/actions/workflows/ci.yml)
 
-The project starts as a tool for one primary user, but the data model and architecture should remain ready for multiple users later without turning the first version into an overbuilt SaaS product.
+A mobile-first personal operating system for everyday life: start an activity in one tap, keep an honest record of where the time went, and keep routines from slipping.
 
-## Current status
+**Live demo: [lifeops.kuzmenko.dev](https://lifeops.kuzmenko.dev)** — choose *Load demo data* on the welcome screen to explore two weeks of sample history. Everything stays in your browser.
 
-Discovery for the first slice is complete. Implementation of **v0** (a local-only, installable PWA) is in progress. Live build: **https://lifeops.kuzmenko.dev**. See the [roadmap](docs/ROADMAP.md) and the [v0 scope](docs/V0-SCOPE.md).
+| Home | History | Long press | Search | Dark |
+|---|---|---|---|---|
+| <img src="docs/images/home.png" width="160" alt="Home screen with favorite tiles and a running timer"> | <img src="docs/images/history.png" width="160" alt="History grouped by day with totals by time source"> | <img src="docs/images/long-press.png" width="160" alt="Long-press menu with start timer, check off, manual entry and edit"> | <img src="docs/images/search.png" width="160" alt="Search finding Reading despite the typo redaing"> | <img src="docs/images/home-dark.png" width="160" alt="Home screen in dark mode"> |
+
+## Why
+
+Task apps, time trackers and habit apps each hold a piece of the day. LifeOps puts them on one model: a task can be started with a timer, checked off, entered after the fact, and it all lands in one history that never pretends to be more precise than it is. The first version proves the core loop — *is it fast enough to use every day?* — before anything else gets built.
+
+## What v0 does
+
+- **One-tap launch.** Favorite and recently used tasks are tiles; a tap runs the task's default mode (timer or check-off), a long press offers the alternatives.
+- **Timer.** Start, pause, resume, stop, discard. One open timer at a time, with a confirmation before switching. The timer survives reloads and restarts because it is stored as timestamps, not as a running clock.
+- **Honest time records.** Every interval keeps its source — *timer*, *manual* or *estimated* — and daily totals show them separately. Overlaps are counted once; time crossing midnight is split between days, including on 23- and 25-hour DST days.
+- **Manual entry and editing** with validation; editing a timed interval marks it as manual.
+- **Fuzzy search** that tolerates typos and aliases and ranks by how often and how recently a task is used.
+- **Offline-first PWA.** Installable, works without a network, asks before updating, keeps data in IndexedDB with JSON export/import.
+- **English and German**, light and dark theme.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph web["apps/web — Angular + Ionic PWA"]
+    UI["Pages and components<br/>(signals, standalone)"]
+    SVC["Application services<br/>ActivityService, HistoryService, …"]
+    ADP["Dexie adapters<br/>(IndexedDB)"]
+    SW["Service worker<br/>offline + updates"]
+  end
+  subgraph domain["packages/domain — framework-free TypeScript"]
+    RULES["Rules<br/>executions, time accounting,<br/>time zones, search, import"]
+    PORTS["Ports<br/>repository interfaces"]
+  end
+  UI --> SVC --> RULES
+  SVC --> PORTS
+  ADP -. implements .-> PORTS
+```
+
+- **The domain has no framework and no dependencies.** Time and ids are injected through a `DomainContext`, so every rule is deterministic and tested in isolation ([DOMAIN-MODEL.md](docs/DOMAIN-MODEL.md)).
+- **Local-first and sync-ready** (D-016): UUIDv7 ids, `userId`, `updatedAt` and soft deletes on every record; persistence goes through ports that a sync-capable adapter will implement in v1.
+- **One execution model** for timers, check-offs and manual entries (D-017, D-018): an execution is a list of segments, each with its own time source.
+- **Decisions are written down** before or with the code that depends on them: [DECISIONS.md](docs/DECISIONS.md) (D-001 – D-033).
+
+## Quality
+
+| What | How |
+|---|---|
+| Domain rules | Vitest, written test-first; ≥ 90% coverage enforced in CI |
+| App services and storage | Vitest with an in-memory IndexedDB (fake-indexeddb) |
+| User flows | Playwright on a Pixel 7 viewport with a fixed clock and time zone |
+| Accessibility | axe-core audit of every screen in light and dark mode (WCAG 2.1 AA), plus a 44 px touch-target check |
+| PWA | Playwright against the production build: manifest, service worker, full offline use |
+| Performance | ~0.35 s to the first tile with 4× CPU throttling (`apps/web/scripts/measure-startup.mjs`) |
+
+**CI/CD** (GitHub Actions): domain checks → lint, unit tests and build → e2e → deploy to Cloudflare Pages. `main` goes to production, every branch gets a preview URL, and nothing deploys when a step fails.
 
 ## Tech stack
 
-| Area | Choice |
-|---|---|
-| Client | Angular + Ionic, Progressive Web App (Capacitor later) |
-| Local storage | IndexedDB via Dexie.js, sync-ready model |
-| i18n | Transloco, English and German |
-| Tests | Vitest (domain, test-first), Playwright (mobile e2e) |
-| Delivery | GitHub Actions → Cloudflare Pages (`lifeops.kuzmenko.dev`) |
-| Backend (v1) | ASP.NET Core modular monolith, EF Core, PostgreSQL, .NET Aspire |
-| AI (v2) | Microsoft.Extensions.AI, Claude Haiku 5.5, Groq Whisper, MCP server, evals |
+| Area | v0 | Planned |
+|---|---|---|
+| Client | Angular 22, Ionic 9, signals, Transloco (EN/DE) | Capacitor for native notifications |
+| Storage | IndexedDB via Dexie, UUIDv7 | Sync with the server (outbox + change log) |
+| Backend | — | ASP.NET Core modular monolith, EF Core, PostgreSQL, .NET Aspire (v1) |
+| AI | — | Voice gap reconstruction with structured output, MCP server, evals (v2) |
+| Delivery | GitHub Actions, Cloudflare Pages | Docker on a self-hosted server for the API |
 
-## Product principles
-
-- Mobile-first and optimized for frequent, low-friction use.
-- Tasks, habits, time tracking, reminders, projects, measurements, and analytics should work together instead of as isolated features.
-- Fast task launch matters more than feature density.
-- The system should remain extensible without requiring a low-code task builder in the first version.
-- Actual time, manually entered time, and estimated/default time must remain distinguishable in analytics.
-- AI integration should be optional and provider-independent.
-- Exporting selected data as structured text for manual analysis in ChatGPT, Claude, or another AI should work even without API/MCP integration.
+See the [roadmap](docs/ROADMAP.md) for what v1 and v2 add and why.
 
 ## Development
 
@@ -36,35 +79,26 @@ Requirements: Node.js 24 (see `.node-version`) and pnpm via Corepack (`corepack 
 
 ```bash
 pnpm install
-pnpm start                 # dev server at http://localhost:4200
-pnpm test                  # all unit tests (domain + web)
-pnpm typecheck             # TypeScript checks
-pnpm --filter web test     # web unit tests (Vitest)
-pnpm --filter web lint     # ESLint
-pnpm --filter web e2e      # Playwright, mobile viewport (needs `playwright install chromium`)
-pnpm build                 # production build with service worker
+pnpm start                  # dev server at http://localhost:4200
+pnpm test                   # unit tests (domain + web)
+pnpm lint && pnpm typecheck
+pnpm build                  # production build with service worker
+pnpm --filter web e2e       # Playwright: dev server + production build (needs `playwright install chromium`)
 ```
 
-Repository layout:
+Useful scripts in `apps/web/scripts`: `generate-icons.mjs` (icon set from `icon.svg`), `readme-screenshots.mjs` (the images above), `measure-startup.mjs` (startup timing).
 
 ```
-apps/web/        Angular + Ionic PWA
-packages/domain/ domain model and rules (framework-free TypeScript, test-first)
-docs/            product and architecture documentation
-.github/         CI/CD (lint → unit → build → e2e → Cloudflare Pages)
+apps/web/          Angular + Ionic PWA
+packages/domain/   domain model and rules (framework-free TypeScript)
+docs/              concept, requirements, decisions, domain model, scope, roadmap
+.github/           CI/CD
 ```
 
 ## Documentation
 
-- [Concept](docs/CONCEPT.md)
-- [Requirements](docs/REQUIREMENTS.md)
-- [Product decisions](docs/DECISIONS.md)
-- [Idea backlog](docs/IDEAS.md)
-- [MVP scope](docs/MVP.md)
-- [Roadmap](docs/ROADMAP.md)
-- [v0 scope and acceptance criteria](docs/V0-SCOPE.md)
-- [Domain model](docs/DOMAIN-MODEL.md)
-
-## Working name
-
-**LifeOps** is currently a working name/codename and can be changed later without affecting the product concept.
+- [Concept](docs/CONCEPT.md) and [requirements](docs/REQUIREMENTS.md) — the full product idea, intentionally broader than v0
+- [Decisions](docs/DECISIONS.md) — what was decided and why
+- [Domain model](docs/DOMAIN-MODEL.md) — entities, invariants, time accounting, search ranking
+- [v0 scope](docs/V0-SCOPE.md) — features with acceptance criteria
+- [Roadmap](docs/ROADMAP.md) · [Idea backlog](docs/IDEAS.md) · [MVP draft](docs/MVP.md)
