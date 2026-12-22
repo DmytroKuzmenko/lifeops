@@ -21,7 +21,7 @@ Scope and acceptance criteria: [V0-SCOPE.md](V0-SCOPE.md).
 - Recurrence from actual completion, with an upcoming/overdue list (D-020).
 - Execution parameters: string, number, boolean.
 - Ongoing-timer notification and recurrence reminders. This is likely the point to add the Capacitor Android wrapper (D-015).
-- Deployment to Hetzner behind Traefik (D-031).
+- Deployment as a container on a self-hosted server behind a reverse proxy (D-031).
 
 ## v2 — AI
 

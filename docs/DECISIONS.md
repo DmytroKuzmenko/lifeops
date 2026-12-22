@@ -217,10 +217,10 @@ Later, only if 1 and 2 are used: weekly review agent, natural-language quick add
 
 ## D-031 — Hosting and delivery
 
-- **Client:** Cloudflare Pages, custom domain `lifeops.kuzmenko.dev`. DNS stays at Namecheap (email forwarding lives there) with a `CNAME lifeops → <project>.pages.dev`. Moving the zone to Cloudflare is a separate, later decision, taken when the API needs Cloudflare's proxy.
+- **Client:** Cloudflare Pages, custom domain `lifeops.kuzmenko.dev`. The domain's DNS stays with its current provider, with a `CNAME lifeops → <project>.pages.dev`. Moving the zone to Cloudflare is a separate, later decision, taken when the API needs Cloudflare's proxy.
 - **Client CI/CD:** GitHub Actions runs lint → unit → build → e2e → `wrangler pages deploy`. `main` deploys to production, other branches get preview URLs. Nothing deploys when a step fails.
 - **Updates:** the Angular service worker picks up a new version on the next launch and offers a reload. IndexedDB data is untouched.
-- **API (v1):** a Docker container on the existing Hetzner server behind Traefik, with its own database and role on the shared PostgreSQL 16, covered by the server's backup/DR rules. GitHub Actions builds the image, pushes it to GHCR, and deploys over SSH via Tailscale (`docker compose pull && up -d`). Every deployment follows the rules of the `server-infrastructure` repository and is recorded there.
+- **API (v1):** a Docker container on an existing self-hosted Linux server behind a reverse proxy with automatic TLS, using its own database and least-privilege role on a PostgreSQL instance covered by the server's backup and restore routine. GitHub Actions builds the image, pushes it to GHCR, and deploys over SSH on a private network (`docker compose pull && up -d`). Server-side changes follow the server's own operations runbook.
 
 ## D-032 — Testing
 

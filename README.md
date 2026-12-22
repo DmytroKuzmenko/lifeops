@@ -95,6 +95,10 @@ docs/              concept, requirements, decisions, domain model, scope, roadma
 .github/           CI/CD
 ```
 
+## How it was built
+
+LifeOps is developed with an AI coding assistant ([Claude Code](https://www.anthropic.com/claude-code)) under my direction. I own the product and the decisions: the concept, requirements and every entry in [DECISIONS.md](docs/DECISIONS.md) were agreed before the code that depends on them. The assistant writes code against tests and acceptance criteria, and changes land only through the same CI gates as any other change. Commits it co-authored say so in their trailers.
+
 ## Documentation
 
 - [Concept](docs/CONCEPT.md) and [requirements](docs/REQUIREMENTS.md) — the full product idea, intentionally broader than v0
@@ -102,3 +106,7 @@ docs/              concept, requirements, decisions, domain model, scope, roadma
 - [Domain model](docs/DOMAIN-MODEL.md) — entities, invariants, time accounting, search ranking
 - [v0 scope](docs/V0-SCOPE.md) — features with acceptance criteria
 - [Roadmap](docs/ROADMAP.md) · [Idea backlog](docs/IDEAS.md) · [MVP draft](docs/MVP.md)
+
+## License
+
+The source is public so the project can be reviewed. No license is granted: all rights reserved.
