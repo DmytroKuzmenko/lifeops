@@ -61,6 +61,17 @@ flowchart LR
 
 **CI/CD** (GitHub Actions): domain checks → lint, unit tests and build → e2e → deploy to Cloudflare Pages. `main` goes to production, every branch gets a preview URL, and nothing deploys when a step fails.
 
+## Limitations
+
+LifeOps v0 is a personal project and a portfolio piece, **not production software**.
+
+- **Your data lives in one browser.** There is no account, sync or server backup. Clearing the site data or losing the phone deletes everything that was not exported to JSON.
+- **Not confirmed on a real phone.** Installation and cold start have only been checked in emulated Chromium; both criteria are still open in [V0-SCOPE.md](docs/V0-SCOPE.md).
+- **Tested in Chromium only.** There are no automated checks in Safari or Firefox.
+- **The update prompt is tested with a stand-in** for the service worker's update API, not with a real new version.
+- **No reminders, recurring tasks, projects or goals yet.** They belong to v1; the [concept](docs/CONCEPT.md) and [requirements](docs/REQUIREMENTS.md) describe more than the app does.
+- **No Content-Security-Policy** is set on the demo site.
+
 ## Tech stack
 
 | Area | v0 | Planned |
@@ -109,4 +120,4 @@ LifeOps is developed with an AI coding assistant ([Claude Code](https://www.anth
 
 ## License
 
-The source is public so the project can be reviewed. No license is granted: all rights reserved.
+The source is public so the project can be reviewed. No license is granted: all rights reserved. See [LICENSE](LICENSE).
