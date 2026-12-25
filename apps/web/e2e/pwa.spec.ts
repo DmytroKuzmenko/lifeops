@@ -1,7 +1,29 @@
-import { expect, test } from '@playwright/test';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { join } from 'node:path';
 
-// Runs against the production build (see the `pwa` project in playwright.config.ts):
+import { expect, test as base } from '@playwright/test';
+
+// Runs against the production build (see the `*-pwa` projects in playwright.config.ts):
 // the service worker is disabled in dev mode.
+
+/** A server of its own for a test that has to take the server down. */
+const test = base.extend<{ ownServer: { url: string; stop: () => Promise<void> } }>({
+  // eslint-disable-next-line no-empty-pattern
+  ownServer: async ({}, use) => {
+    const script = join(__dirname, 'serve-dist.mjs');
+    const server = spawn(process.execPath, [script, '0'], { stdio: ['ignore', 'pipe', 'inherit'] });
+    const exited = once(server, 'exit');
+    const [line] = await once(server.stdout, 'data');
+    const url = /http:\/\/localhost:\d+/.exec(String(line))![0];
+    const stop = async () => {
+      server.kill();
+      await exited;
+    };
+    await use({ url, stop });
+    await stop();
+  },
+});
 
 test('serves an installable manifest with real icons', async ({ request }) => {
   const response = await request.get('/manifest.webmanifest');
@@ -28,28 +50,46 @@ test('serves an installable manifest with real icons', async ({ request }) => {
   }
 });
 
-test('works offline once the service worker has cached the app', async ({ page, context }) => {
-  await page.goto('/welcome');
+test('works offline once the service worker has cached the app', async ({
+  page,
+  context,
+  ownServer,
+}) => {
+  await page.goto(`${ownServer.url}/welcome`);
   await page.getByTestId('welcome-empty').click();
   await expect(page).toHaveURL(/\/home$/);
 
-  // Wait until the service worker is active and has prefetched the app shell.
+  // Wait until the service worker is active and has prefetched the whole app shell.
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+  const prefetched = await page.evaluate(async () => {
+    const manifest = await (await fetch('/ngsw.json')).json();
+    const groups = manifest.assetGroups as { installMode: string; urls: string[] }[];
+    return groups.filter((group) => group.installMode === 'prefetch').flatMap(({ urls }) => urls);
+  });
+  expect(prefetched.length).toBeGreaterThan(10);
   await expect
     .poll(
       () =>
-        page.evaluate(async () => {
-          const names = await caches.keys();
-          let entries = 0;
-          for (const name of names) entries += (await (await caches.open(name)).keys()).length;
-          return entries;
-        }),
+        page.evaluate(async (urls) => {
+          const hits = await Promise.all(urls.map((url) => caches.match(url)));
+          return urls.filter((_, index) => !hits[index]);
+        }, prefetched),
       { timeout: 30_000 },
     )
-    .toBeGreaterThan(10);
+    .toEqual([]);
 
+  // In Firefox setOffline() does not reach the service worker: its requests still get to the
+  // server. So the server goes down too, and a file that is not cached proves it is gone.
   await context.setOffline(true);
+  await ownServer.stop();
   await page.reload();
+  const uncached = await page.evaluate(() =>
+    fetch('/not-cached.json').then(
+      (response) => response.ok,
+      () => false,
+    ),
+  );
+  expect(uncached).toBe(false);
   await expect(page.getByTestId('home-empty')).toBeVisible();
 
   // Data still works offline: create a task and see it on the Tasks tab.
@@ -62,5 +102,4 @@ test('works offline once the service worker has cached the app', async ({ page, 
   await page.getByTestId('tab-settings').click();
   await page.getByTestId('language-de').click();
   await expect(page.getByTestId('tab-settings')).toContainText('Einstellungen');
-  await context.setOffline(false);
 });

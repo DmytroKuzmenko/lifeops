@@ -64,9 +64,14 @@ jobs:
           retention-days: 7
 
   e2e:
-    name: E2E (mobile viewport)
+    name: E2E (${{ matrix.engine }}, mobile viewport)
     runs-on: ubuntu-latest
     needs: verify
+    strategy:
+      # Let the other engines finish, so one run shows the result of each.
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -75,14 +80,14 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter web exec playwright install --with-deps --only-shell chromium
-      - run: pnpm --filter web e2e
+      - run: pnpm --filter web exec playwright install --with-deps --only-shell ${{ matrix.engine }}
+      - run: pnpm --filter web e2e --project='${{ matrix.engine }}*'
         env:
           CI: 'true'
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.engine }}
           path: apps/web/playwright-report
           retention-days: 7
 

@@ -60,12 +60,12 @@ flowchart LR
 |---|---|
 | Domain rules | Vitest, written test-first; ≥ 90% coverage enforced in CI |
 | App services and storage | Vitest with an in-memory IndexedDB (fake-indexeddb) |
-| User flows | Playwright on a Pixel 7 viewport with a fixed clock and time zone |
+| User flows | Playwright in Chromium, Firefox and WebKit on phone-sized touch screens (Pixel 7, iPhone 15) with a fixed clock and time zone |
 | Accessibility | axe-core audit of every screen in light and dark mode (WCAG 2.1 AA), plus a 44 px touch-target check |
-| PWA | Playwright against the production build: manifest, service worker, full offline use |
+| PWA | Playwright against the production build in the same three engines: manifest, service worker, full offline use with the server stopped |
 | Performance | ~0.35 s to the first tile with 4× CPU throttling (`apps/web/scripts/measure-startup.mjs`) |
 
-**CI/CD** (GitHub Actions): domain checks → lint, unit tests and build → e2e → deploy to Cloudflare Pages. `main` goes to production, every branch gets a preview URL, and nothing deploys when a step fails.
+**CI/CD** (GitHub Actions): domain checks → lint, unit tests and build → e2e in three browser engines in parallel → deploy to Cloudflare Pages. `main` goes to production, every branch gets a preview URL, and nothing deploys when a step fails.
 
 ## Limitations
 
@@ -73,7 +73,7 @@ LifeOps v0 is a personal project and a portfolio piece, **not production softwar
 
 - **Your data lives in one browser.** There is no account, sync or server backup. Clearing the site data or losing the phone deletes everything that was not exported to JSON.
 - **Not confirmed on a real phone.** Installation and cold start have only been checked in emulated Chromium; both criteria are still open in [V0-SCOPE.md](docs/V0-SCOPE.md).
-- **Tested in Chromium only.** There are no automated checks in Safari or Firefox.
+- **Not tested in Safari or on an iPhone.** The browser tests run in Chromium, Firefox and WebKit, but Playwright's WebKit is a Linux build of Safari's engine with an iPhone's screen size. It does not replace a real iPhone: installing to the home screen, and how iOS treats stored data, are unchecked. Firefox is the desktop version with a phone-sized screen, not Firefox for Android.
 - **The update prompt is tested with a stand-in** for the service worker's update API, not with a real new version.
 - **No reminders, recurring tasks, projects or goals yet.** They belong to v1; the [concept](docs/CONCEPT.md) and [requirements](docs/REQUIREMENTS.md) describe more than the app does.
 - **No Content-Security-Policy** is set on the demo site.
@@ -100,7 +100,7 @@ pnpm start                  # dev server at http://localhost:4200
 pnpm test                   # unit tests (domain + web)
 pnpm lint && pnpm typecheck
 pnpm build                  # production build with service worker
-pnpm --filter web e2e       # Playwright: dev server + production build (needs `playwright install chromium`)
+pnpm --filter web e2e       # Playwright in three engines: dev server + production build (needs `pnpm --filter web exec playwright install`)
 ```
 
 Useful scripts in `apps/web/scripts`: `generate-icons.mjs` (icon set from `icon.svg`), `readme-screenshots.mjs` (the images above), `measure-startup.mjs` (startup timing).
