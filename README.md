@@ -6,6 +6,12 @@ A mobile-first personal operating system for everyday life: start an activity in
 
 **Live demo: [lifeops.kuzmenko.dev](https://lifeops.kuzmenko.dev)** — choose *Load demo data* on the welcome screen to explore two weeks of sample history. Everything stays in your browser.
 
+<p align="center">
+  <img src="docs/images/demo.webp" width="360" alt="Animated demo: one tap starts a timer for German lesson, a tap on Reading switches to it after a confirmation, the timer is stopped, and the history shows both entries">
+</p>
+
+Starting an activity with one tap, switching to another, stopping it, and finding both in the history. The clock is moved forward between the steps ([how it is recorded](docs/demo/README.md)).
+
 | Home | History | Long press | Search | Dark |
 |---|---|---|---|---|
 | <img src="docs/images/home.png" width="160" alt="Home screen with favorite tiles and a running timer"> | <img src="docs/images/history.png" width="160" alt="History grouped by day with totals by time source"> | <img src="docs/images/long-press.png" width="160" alt="Long-press menu with start timer, check off, manual entry and edit"> | <img src="docs/images/search.png" width="160" alt="Search finding Reading despite the typo redaing"> | <img src="docs/images/home-dark.png" width="160" alt="Home screen in dark mode"> |
