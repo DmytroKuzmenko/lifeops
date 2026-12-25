@@ -5,7 +5,15 @@ const distPort = 4400;
 const isCI = !!process.env['CI'];
 
 // A fixed zone keeps day boundaries deterministic on any machine.
-const mobile = { ...devices['Pixel 7'], timezoneId: 'Europe/Berlin', locale: 'en-US' };
+const zone = { timezoneId: 'Europe/Berlin', locale: 'en-US' };
+
+// Mobile-first (D-001): every engine runs on a phone-sized touch screen.
+// Playwright has no Firefox phone, so Firefox takes the Pixel 7 screen and keeps its own user agent.
+const engines = {
+  chromium: devices['Pixel 7'],
+  firefox: { ...devices['Pixel 7'], defaultBrowserType: 'firefox', userAgent: undefined },
+  webkit: devices['iPhone 15'],
+} as const;
 
 export default defineConfig({
   testDir: './e2e',
@@ -13,24 +21,24 @@ export default defineConfig({
   forbidOnly: isCI,
   retries: isCI ? 2 : 0,
   workers: isCI ? 2 : 1,
-  reporter: isCI ? [['github'], ['html', { open: 'never' }]] : 'list',
+  reporter: isCI ? [['github'], ['list'], ['html', { open: 'never' }]] : 'list',
   use: {
     trace: 'off',
   },
-  projects: [
+  // Run one engine with `--project='firefox*'`.
+  projects: Object.entries(engines).flatMap(([engine, device]) => [
     {
-      // Mobile-first (D-001): the reference viewport is an Android phone.
-      name: 'mobile-chrome',
+      name: engine,
       testIgnore: /pwa\.spec\.ts/,
-      use: { ...mobile, baseURL: `http://localhost:${devPort}` },
+      use: { ...device, ...zone, baseURL: `http://localhost:${devPort}` },
     },
     {
       // Production build: service worker, offline, manifest (V0-SCOPE F10).
-      name: 'pwa',
+      name: `${engine}-pwa`,
       testMatch: /pwa\.spec\.ts/,
-      use: { ...mobile, baseURL: `http://localhost:${distPort}`, serviceWorkers: 'allow' },
+      use: { ...device, ...zone, baseURL: `http://localhost:${distPort}`, serviceWorkers: 'allow' },
     },
-  ],
+  ]),
   webServer: [
     {
       command: `pnpm ng serve --port ${devPort}`,
